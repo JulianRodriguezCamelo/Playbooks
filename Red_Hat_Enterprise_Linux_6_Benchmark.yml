@@ -137,6 +137,12 @@
         replace: '# \g<0>'
       register: sysctl_conf_aslr
 
+    - name: CIS 1.5.3 - Buscar archivos de configuracion en /etc/sysctl.d/
+      find:
+        paths: /etc/sysctl.d/
+        patterns: "*.conf"
+      register: sysctl_d_files
+
     - name: CIS 1.5.3 - Comentar la configuracio incorrectas de ASLR en /etc/sysctl.d/*
       replace:
         path: "{{ item.path }}"

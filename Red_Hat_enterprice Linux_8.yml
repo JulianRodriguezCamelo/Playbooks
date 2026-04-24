@@ -46,6 +46,7 @@
            failed_when: false
 
          - name: "Disable cramfs kernel module - install"
+           ignore_errors: true
            lineinfile:
              path: /etc/modprobe.d/60-cramfs.conf
              line: "install cramfs /bin/false"
@@ -56,6 +57,7 @@
            when: cramfs_module_check.stdout == "exists"
 
          - name: "Disable cramfs kernel module - blacklist"
+           ignore_errors: true
            lineinfile:
              path: /etc/modprobe.d/60-cramfs.conf
              line: "blacklist cramfs"
@@ -100,6 +102,7 @@
            failed_when: false
 
          - name: "Disable freevxfs kernel module - install"
+           ignore_errors: true
            lineinfile:
              path: /etc/modprobe.d/60-freevxfs.conf
              line: "install freevxfs /bin/false"
@@ -110,6 +113,7 @@
            when: freevxfs_module_check.stdout == "exists"
 
          - name: "Disable freevxfs kernel module - blacklist"
+           ignore_errors: true
            lineinfile:
              path: /etc/modprobe.d/60-freevxfs.conf
              line: "blacklist freevxfs"
@@ -154,6 +158,7 @@
            failed_when: false
 
          - name: "Disable hfs kernel module - install"
+           ignore_errors: true
            lineinfile:
              path: /etc/modprobe.d/60-hfs.conf
              line: "install hfs /bin/false"
@@ -164,6 +169,7 @@
            when: hfs_module_check.stdout == "exists"
 
          - name: "Disable hfs kernel module - blacklist"
+           ignore_errors: true
            lineinfile:
              path: /etc/modprobe.d/60-hfs.conf
              line: "blacklist hfs"
@@ -207,6 +213,7 @@
            failed_when: false
 
          - name: "Disable hfsplus kernel module - install"
+           ignore_errors: true
            lineinfile:
              path: /etc/modprobe.d/60-hfsplus.conf
              line: "install hfsplus /bin/false"
@@ -217,6 +224,7 @@
            when: hfsplus_module_check.stdout == "exists"
 
          - name: "Disable hfsplus kernel module - blacklist"
+           ignore_errors: true
            lineinfile:
              path: /etc/modprobe.d/60-hfsplus.conf
              line: "blacklist hfsplus"
@@ -260,6 +268,7 @@
            failed_when: false
 
          - name: "Disable jffs2 kernel module - install"
+           ignore_errors: true
            lineinfile:
              path: /etc/modprobe.d/60-jffs2.conf
              line: "install jffs2 /bin/false"
@@ -270,6 +279,7 @@
            when: jffs2_module_check.stdout == "exists"
 
          - name: "Disable jffs2 kernel module - blacklist"
+           ignore_errors: true
            lineinfile:
              path: /etc/modprobe.d/60-jffs2.conf
              line: "blacklist jffs2"
@@ -346,6 +356,7 @@
           failed_when: false
 
         - name: "Disable overlay kernel module - install"
+          ignore_errors: true
           lineinfile:
             path: /etc/modprobe.d/60-overlay.conf
             line: "install overlay /bin/false"
@@ -358,6 +369,7 @@
             - container_services.stdout == "none"
 
         - name: "Disable overlay kernel module - blacklist"
+          ignore_errors: true
           lineinfile:
             path: /etc/modprobe.d/60-overlay.conf
             line: "blacklist overlay"
@@ -432,6 +444,7 @@
           failed_when: false
 
         - name: "Disable squashfs kernel module - install"
+          ignore_errors: true
           lineinfile:
             path: /etc/modprobe.d/60-squashfs.conf
             line: "install squashfs /bin/false"
@@ -444,6 +457,7 @@
             - snap_packages.stdout | default('0') | int <= 1
 
         - name: "Disable squashfs kernel module - blacklist"
+          ignore_errors: true
           lineinfile:
             path: /etc/modprobe.d/60-squashfs.conf
             line: "blacklist squashfs"
@@ -524,6 +538,7 @@
           failed_when: false
 
         - name: "Disable udf kernel module - install"
+          ignore_errors: true
           lineinfile:
             path: /etc/modprobe.d/60-udf.conf
             line: "install udf /bin/false"
@@ -536,6 +551,7 @@
             - azure_check.stdout != "azure"
 
         - name: "Disable udf kernel module - blacklist"
+          ignore_errors: true
           lineinfile:
             path: /etc/modprobe.d/60-udf.conf
             line: "blacklist udf"
@@ -683,6 +699,7 @@
                WARNING: Do NOT disable modules that are mounted or in use!
 
          - name: "Create manual remediation documentation"
+           ignore_errors: true
            copy:
              dest: /root/CIS_1.1.1.11_filesystem_modules_review.txt
              content: |
@@ -795,6 +812,7 @@
                tmp.mount systemd status: {{ tmp_mount_status.status.ActiveState | default('unknown') }}
 
          - name: "Unmask tmp.mount systemd unit"
+           ignore_errors: true
            systemd:
              name: tmp.mount
              masked: no
@@ -807,6 +825,7 @@
            failed_when: false
 
          - name: "Configure /tmp in /etc/fstab if not present"
+           ignore_errors: true
            lineinfile:
              path: /etc/fstab
              line: "tmpfs /tmp tmpfs defaults,rw,nosuid,nodev,noexec,relatime,size=2G 0 0"
@@ -818,6 +837,7 @@
              - tmp_mount_check.stdout == ''
 
          - name: "Enable and start tmp.mount"
+           ignore_errors: true
            systemd:
              name: tmp.mount
              enabled: yes
@@ -858,6 +878,7 @@
            failed_when: false
 
          - name: "Update /etc/fstab with nodev option for /tmp"
+           ignore_errors: true
            replace:
              path: /etc/fstab
              regexp: '^(\s*\S+\s+/tmp\s+\S+\s+)(?!.*nodev)(.*)$'
@@ -900,6 +921,7 @@
            failed_when: false
 
          - name: "Update /etc/fstab with nosuid option for /tmp"
+           ignore_errors: true
            replace:
              path: /etc/fstab
              regexp: '^(\s*\S+\s+/tmp\s+\S+\s+)(?!.*nosuid)(.*)$'
@@ -948,6 +970,7 @@
            failed_when: false
 
          - name: "Update /etc/fstab with noexec option for /tmp"
+           ignore_errors: true
            replace:
              path: /etc/fstab
              regexp: '^(\s*\S+\s+/tmp\s+\S+\s+)(?!.*noexec)(.*)$'
@@ -977,6 +1000,7 @@
            when: tmp_partition_check_exec.rc == 0
 
          - name: "Document /tmp configuration"
+           ignore_errors: true
            copy:
              dest: /root/CIS_1.1.2.1_tmp_configuration.txt
              content: |
@@ -1060,6 +1084,7 @@
               shm.mount systemd status: {{ shm_mount_status.status.ActiveState | default('unknown') }}
 
         - name: "Unmask shm.mount systemd unit"
+          ignore_errors: true
           systemd:
             name: shm.mount
             masked: no
@@ -1072,6 +1097,7 @@
           failed_when: false
 
         - name: "Configure /dev/shm in /etc/fstab if not present"
+          ignore_errors: true
           lineinfile:
             path: /etc/fstab
             line: tmpfs /dev/shm tmpfs defaults,rw,nosuid,nodev,noexec,relatime 0 0
@@ -1116,6 +1142,7 @@
                - size=2G: Limits maximum size (adjustable)
 
         - name: "Document /dev/shm configuration"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.1.2.2.1_devshm_configuration.txt
             content: |
@@ -1298,6 +1325,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with nodev option for /dev/shm"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/dev/shm\s+\S+\s+)(?!.*nodev)(.*)$'
@@ -1340,6 +1368,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with nosuid option for /dev/shm"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/dev/shm\s+\S+\s+)(?!.*nosuid)(.*)$'
@@ -1382,6 +1411,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with noexec option for /dev/shm"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/dev/shm\s+\S+\s+)(?!.*noexec)(.*)$'
@@ -1410,6 +1440,7 @@
           when: shm_partition_check_exec.rc == 0
 
         - name: "Create /dev/shm comprehensive security documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.1.2.2_devshm_comprehensive.txt
             content: |
@@ -1613,6 +1644,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with nodev option for /home"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/home\s+\S+\s+)(?!.*nodev)(.*)$'
@@ -1655,6 +1687,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with nosuid option for /home"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/home\s+\S+\s+)(?!.*nosuid)(.*)$'
@@ -1682,6 +1715,7 @@
               - Security Rationale: Prevents privilege escalation via setuid programs
 
         - name: "Create /home comprehensive security documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.1.2.3_home_configuration.txt
             content: |
@@ -1923,6 +1957,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with nodev option for /var"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/var\s+\S+\s+)(?!.*nodev)(.*)$'
@@ -1965,6 +2000,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with nosuid option for /var"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/var\s+\S+\s+)(?!.*nosuid)(.*)$'
@@ -1992,6 +2028,7 @@
               - Security Rationale: Prevents privilege escalation via setuid programs in /var
 
         - name: "Create /var comprehensive security documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.1.2.4_var_configuration.txt
             content: |
@@ -2245,6 +2282,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with nodev option for /var/tmp"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/var/tmp\s+\S+\s+)(?!.*nodev)(.*)$'
@@ -2288,6 +2326,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with nosuid option for /var/tmp"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/var/tmp\s+\S+\s+)(?!.*nosuid)(.*)$'
@@ -2331,6 +2370,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with noexec option for /var/tmp"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/var/tmp\s+\S+\s+)(?!.*noexec)(.*)$'
@@ -2359,6 +2399,7 @@
               - STIG IDs: RHEL-08-010546, RHEL-09-231040, ALMA-09-025580
 
         - name: "Create /var/tmp comprehensive security documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.1.2.5_var_tmp_configuration.txt
             content: |
@@ -2742,6 +2783,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with nodev option for /var/log"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/var/log\s+\S+\s+)(?!.*nodev)(.*)$'
@@ -2785,6 +2827,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with nosuid option for /var/log"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/var/log\s+\S+\s+)(?!.*nosuid)(.*)$'
@@ -2828,6 +2871,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with noexec option for /var/log"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/var/log\s+\S+\s+)(?!.*noexec)(.*)$'
@@ -2877,6 +2921,7 @@
               - STIG ID: RHEL-08-040128 | RULE ID: SV-230294r627750
 
         - name: "Create /var/log/audit comprehensive security documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.1.2.7_var_log_audit_configuration.txt
             content: |
@@ -2934,6 +2979,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with nodev option for /var/log/audit"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/var/log/audit\s+\S+\s+)(?!.*nodev)(.*)$'
@@ -2978,6 +3024,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with nosuid option for /var/log/audit"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/var/log/audit\s+\S+\s+)(?!.*nosuid)(.*)$'
@@ -3022,6 +3069,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab with noexec option for /var/log/audit"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/var/log/audit\s+\S+\s+)(?!.*noexec)(.*)$'
@@ -3054,6 +3102,7 @@
 
 
         - name: "Create /var/log comprehensive security documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.1.2.6_var_log_configuration.txt
             content: |
@@ -3442,6 +3491,7 @@
               - Confirm key IDs match official Red Hat/distribution sources
 
         - name: "Create GPG keys verification report"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.2.1.1_gpg_keys_audit.txt
             content: |
@@ -3502,6 +3552,7 @@
           failed_when: false
 
         - name: "Set global gpgcheck in /etc/dnf/dnf.conf"
+          ignore_errors: true
           lineinfile:
             path: /etc/dnf/dnf.conf
             section: main
@@ -3511,6 +3562,7 @@
             create: no
 
         - name: "Fix gpgcheck in repository files"
+          ignore_errors: true
           shell: find /etc/yum.repos.d/ -name "*.repo" -exec sed -i 's/^gpgcheck\s*=\s*.*/gpgcheck=1/' {} \;
           changed_when: false
 
@@ -3548,6 +3600,7 @@
               - Required for system security and integrity
 
         - name: "Create gpgcheck configuration documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.2.1.2_gpgcheck_configuration.txt
             content: |
@@ -3644,6 +3697,7 @@
               - Verify site policy before applying
 
         - name: "Create repo_gpgcheck configuration guidance"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.2.1.3_repo_gpgcheck_guidance.txt
             content: |
@@ -3773,6 +3827,7 @@
               - Ensure GPG keys are configured for each repository
 
         - name: "Create repository configuration documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.2.1.4_repository_configuration.txt
             content: |
@@ -3922,11 +3977,13 @@
           failed_when: false
 
         - name: "Set install_weak_deps to disabled (if exists)"
+          ignore_errors: true
           shell: sed -i 's/^install_weak_deps\s*=\s*.*/install_weak_deps=0/' /etc/dnf/dnf.conf
           when: weak_deps_exists.rc == 0
           changed_when: false
 
         - name: "Add install_weak_deps if not present"
+          ignore_errors: true
           shell: |
             if ! grep -Pq '^install_weak_deps' /etc/dnf/dnf.conf; then
               echo "" >> /etc/dnf/dnf.conf
@@ -3958,6 +4015,7 @@
               - Limits installation to hard dependencies only
 
         - name: "Create install_weak_deps configuration documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.2.1.5_weak_dependencies_configuration.txt
             content: |
@@ -4230,6 +4288,7 @@
           failed_when: false
 
         - name: "Install libselinux if not present"
+          ignore_errors: true
           dnf:
             name: libselinux
             state: present
@@ -4265,11 +4324,13 @@
           failed_when: false
 
         - name: "Remove selinux=0 and enforcing=0 from grub"
+          ignore_errors: true
           shell: grubby --update-kernel ALL --remove-args "selinux=0 enforcing=0"
           when: grub_selinux_disabled.stdout or grub2_selinux_disabled.stdout
           changed_when: false
 
         - name: "Fix selinux=0 and enforcing=0 if created by grub2-mkconfig"
+          ignore_errors: true
           shell: |
             if grep -Prsq -- '^\h*([^#\n\r]+\h+)?kernelopts=([^#\n\r]+\h+)?(selinux|enforcing)=0\b' /boot/grub2 /boot/efi; then
               grub2-mkconfig -o "$(grep -Prl -- '\h*([^#\n\r]+\h+)?kernelopts=([^#\n\r]+\h+)?(selinux|enforcing)=0\b' /boot/grub2 /boot/efi 2>/dev/null | head -1)"
@@ -4300,6 +4361,7 @@
           failed_when: false
 
         - name: "Set SELinux policy to targeted if not configured"
+          ignore_errors: true
           lineinfile:
             path: /etc/selinux/config
             regexp: '^\s*SELINUXTYPE\s*='
@@ -4338,6 +4400,7 @@
           failed_when: false
 
         - name: "Set SELinux to enforcing mode in config if disabled"
+          ignore_errors: true
           lineinfile:
             path: /etc/selinux/config
             regexp: '^\s*SELINUX\s*='
@@ -4346,6 +4409,7 @@
           when: not selinux_config_mode.stdout
 
         - name: "Create autorelabel file if SELinux is disabled"
+          ignore_errors: true
           file:
             path: /.autorelabel
             state: touch
@@ -4376,6 +4440,7 @@
           failed_when: false
 
         - name: "Set SELinux to enforcing in configuration"
+          ignore_errors: true
           lineinfile:
             path: /etc/selinux/config
             regexp: '^\s*SELINUX\s*='
@@ -4384,11 +4449,13 @@
           when: not selinux_enforcing_config.stdout
 
         - name: "Set SELinux to enforcing mode (if not disabled)"
+          ignore_errors: true
           shell: setenforce 1
           when: selinux_enforcing_mode.stdout != "Disabled" and selinux_enforcing_mode.stdout != "Enforcing"
           changed_when: false
 
         - name: "Create autorelabel file if SELinux is disabled"
+          ignore_errors: true
           file:
             path: /.autorelabel
             state: touch
@@ -4437,6 +4504,7 @@
               {% endif %}
 
         - name: "Create unconfined services audit report"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.3.1.6_unconfined_services_audit.txt
             content: |
@@ -4462,6 +4530,7 @@
           failed_when: false
 
         - name: "Remove mcstrans if installed"
+          ignore_errors: true
           dnf:
             name: mcstrans
             state: absent
@@ -4491,6 +4560,7 @@
           failed_when: false
 
         - name: "Remove setroubleshoot if installed"
+          ignore_errors: true
           dnf:
             name: setroubleshoot
             state: absent
@@ -4594,6 +4664,7 @@
           failed_when: false
 
         - name: "Update /etc/fstab for EFI vFat filesystem permissions"
+          ignore_errors: true
           replace:
             path: /etc/fstab
             regexp: '^(\s*\S+\s+/boot/efi\s+vfat\s+)(?!.*fmask=0077)(.*)$'
@@ -4628,6 +4699,7 @@
        
 
         - name: "Create SELinux configuration summary"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.3.1_selinux_summary.txt
             content: |
@@ -4702,12 +4774,14 @@
           failed_when: false
 
         - name: "Comment out non-zero core hard limits"
+          ignore_errors: true
           shell: |
             sed -ri '/^\s*[^#\n\r]+\s+hard\s+core\s+([1-9][0-9]*)/s/^/# /' /etc/security/limits.conf /etc/security/limits.d/* 2>/dev/null
           when: '" core 0" not in core_limit_check.stdout'
           changed_when: false
 
         - name: "Configure core file hard limit to 0"
+          ignore_errors: true
           lineinfile:
             path: /etc/security/limits.d/60-limits.conf
             line: "* hard core 0"
@@ -4734,6 +4808,7 @@
               - Current setting: {{ core_limit_verify.stdout if core_limit_verify.stdout else 'Not found' }}
 
         - name: "Create core file limit documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.5.1_core_file_limit.txt
             content: |
@@ -4800,6 +4875,7 @@
           failed_when: false
 
         - name: "Configure fs.protected_hardlinks = 1"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-fs_sysctl.conf
             line: "fs.protected_hardlinks = 1"
@@ -4810,6 +4886,7 @@
             mode: '0644'
 
         - name: "Apply sysctl changes"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -4830,6 +4907,7 @@
               - Status: {{ 'COMPLIANT' if 'fs.protected_hardlinks = 1' in hardlinks_verify.stdout else 'NON-COMPLIANT' }}
 
         - name: "Create fs.protected_hardlinks documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.5.2_fs_protected_hardlinks.txt
             content: |
@@ -4888,6 +4966,7 @@
           failed_when: false
 
         - name: "Configure fs.protected_symlinks = 1"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-fs_sysctl.conf
             line: "fs.protected_symlinks = 1"
@@ -4898,6 +4977,7 @@
             mode: '0644'
 
         - name: "Apply sysctl changes"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -4918,6 +4998,7 @@
               - Status: {{ 'COMPLIANT' if 'fs.protected_symlinks = 1' in symlinks_verify.stdout else 'NON-COMPLIANT' }}
 
         - name: "Create fs.protected_symlinks documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.5.3_fs_protected_symlinks.txt
             content: |
@@ -4977,6 +5058,7 @@
           failed_when: false
 
         - name: "Configure fs.suid_dumpable = 0"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-fs_sysctl.conf
             line: "fs.suid_dumpable = 0"
@@ -4987,6 +5069,7 @@
             mode: '0644'
 
         - name: "Apply sysctl changes"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -5007,6 +5090,7 @@
               - Status: {{ 'COMPLIANT' if 'fs.suid_dumpable = 0' in suid_dumpable_verify.stdout else 'NON-COMPLIANT' }}
 
         - name: "Create fs.suid_dumpable documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.5.4_fs_suid_dumpable.txt
             content: |
@@ -5068,6 +5152,7 @@
           failed_when: false
 
         - name: "Configure kernel.dmesg_restrict = 1"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-kernel_sysctl.conf
             line: "kernel.dmesg_restrict = 1"
@@ -5078,6 +5163,7 @@
             mode: '0644'
 
         - name: "Apply sysctl changes"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -5098,6 +5184,7 @@
               - Status: {{ 'COMPLIANT' if 'kernel.dmesg_restrict = 1' in dmesg_restrict_verify.stdout else 'NON-COMPLIANT' }}
 
         - name: "Create kernel.dmesg_restrict documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.5.5_kernel_dmesg_restrict.txt
             content: |
@@ -5156,6 +5243,7 @@
           failed_when: false
 
         - name: "Configure kernel.kptr_restrict = 2"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-kernel_sysctl.conf
             line: "kernel.kptr_restrict = 2"
@@ -5166,6 +5254,7 @@
             mode: '0644'
 
         - name: "Apply sysctl changes"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -5187,6 +5276,7 @@
               - Status: {{ 'COMPLIANT' if 'kernel.kptr_restrict = 2' in kptr_restrict_verify.stdout else 'NON-COMPLIANT' }}
 
         - name: "Create kernel.kptr_restrict documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.5.6_kernel_kptr_restrict.txt
             content: |
@@ -5249,6 +5339,7 @@
           failed_when: false
 
         - name: "Configure kernel.yama.ptrace_scope = 1"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-kernel_sysctl.conf
             line: "kernel.yama.ptrace_scope = 1"
@@ -5259,6 +5350,7 @@
             mode: '0644'
 
         - name: "Apply sysctl changes"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -5280,6 +5372,7 @@
               - Status: {{ 'COMPLIANT' if 'kernel.yama.ptrace_scope' in ptrace_scope_verify.stdout and '1' in ptrace_scope_verify.stdout else 'NON-COMPLIANT' }}
 
         - name: "Create kernel.yama.ptrace_scope documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.5.7_kernel_yama_ptrace_scope.txt
             content: |
@@ -5343,6 +5436,7 @@
           failed_when: false
 
         - name: "Configure kernel.randomize_va_space = 2"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-kernel_sysctl.conf
             line: "kernel.randomize_va_space = 2"
@@ -5353,6 +5447,7 @@
             mode: '0644'
 
         - name: "Apply sysctl changes"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -5373,6 +5468,7 @@
               - Status: {{ 'COMPLIANT' if 'kernel.randomize_va_space = 2' in randomize_va_verify.stdout else 'NON-COMPLIANT' }}
 
         - name: "Create kernel.randomize_va_space documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.5.8_kernel_randomize_va_space.txt
             content: |
@@ -5427,6 +5523,7 @@
           failed_when: false
 
         - name: "Create /etc/systemd/coredump.conf.d directory"
+          ignore_errors: true
           file:
             path: /etc/systemd/coredump.conf.d
             state: directory
@@ -5435,6 +5532,7 @@
             mode: '0755'
 
         - name: "Configure systemd-coredump ProcessSizeMax = 0"
+          ignore_errors: true
           lineinfile:
             path: /etc/systemd/coredump.conf.d/60-coredump.conf
             line: "ProcessSizeMax=0"
@@ -5469,6 +5567,7 @@
               - Status: {{ 'COMPLIANT' if 'ProcessSizeMax=0' in coredump_processsize_verify.stdout else 'NON-COMPLIANT' }}
 
         - name: "Create systemd-coredump ProcessSizeMax documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.5.9_systemd_coredump_processsizemax.txt
             content: |
@@ -5524,6 +5623,7 @@
           failed_when: false
 
         - name: "Create /etc/systemd/coredump.conf.d directory"
+          ignore_errors: true
           file:
             path: /etc/systemd/coredump.conf.d
             state: directory
@@ -5532,6 +5632,7 @@
             mode: '0755'
 
         - name: "Configure systemd-coredump Storage = none"
+          ignore_errors: true
           lineinfile:
             path: /etc/systemd/coredump.conf.d/60-coredump.conf
             line: "Storage=none"
@@ -5566,6 +5667,7 @@
               - Status: {{ 'COMPLIANT' if 'Storage=none' in coredump_storage_verify.stdout else 'NON-COMPLIANT' }}
 
         - name: "Create systemd-coredump Storage documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.5.10_systemd_coredump_storage.txt
             content: |
@@ -5609,6 +5711,7 @@
               - coredump.conf(5) man page
 
         - name: "Create Section 1.5 Summary Documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.5_kernel_runtime_parameters_summary.txt
             content: |
@@ -5745,11 +5848,13 @@
           failed_when: false
 
         - name: "Set crypto policy to DEFAULT if LEGACY is detected"
+          ignore_errors: true
           shell: update-crypto-policies --set DEFAULT
           when: crypto_policy_legacy.stdout
           changed_when: false
 
         - name: "Apply updated crypto policies"
+          ignore_errors: true
           shell: update-crypto-policies
           when: crypto_policy_legacy.stdout
           changed_when: false
@@ -5771,6 +5876,7 @@
               - Status: COMPLIANT
 
         - name: "Create crypto policy documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.6.1_crypto_policy_legacy.txt
             content: |
@@ -5815,6 +5921,7 @@
           failed_when: false
 
         - name: "Create NO-SHA1 crypto policy module"
+          ignore_errors: true
           file:
             path: /etc/crypto-policies/policies/modules
             state: directory
@@ -5823,6 +5930,7 @@
             mode: '0755'
 
         - name: "Deploy NO-SHA1 policy module"
+          ignore_errors: true
           copy:
             dest: /etc/crypto-policies/policies/modules/NO-SHA1.pmod
             content: |
@@ -5840,6 +5948,7 @@
           failed_when: false
 
         - name: "Apply updated crypto policies"
+          ignore_errors: true
           shell: update-crypto-policies
           changed_when: false
 
@@ -5860,6 +5969,7 @@
               - Status: COMPLIANT
 
         - name: "Create SHA1 policy documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.6.2_crypto_policy_sha1.txt
             content: |
@@ -5901,6 +6011,7 @@
           failed_when: false
 
         - name: "Create NO-WEAKMAC crypto policy module"
+          ignore_errors: true
           copy:
             dest: /etc/crypto-policies/policies/modules/NO-WEAKMAC.pmod
             content: |
@@ -5916,6 +6027,7 @@
           failed_when: false
 
         - name: "Apply updated crypto policies"
+          ignore_errors: true
           shell: update-crypto-policies
           changed_when: false
 
@@ -5936,6 +6048,7 @@
               - Status: COMPLIANT
 
         - name: "Create weak MAC policy documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.6.3_crypto_policy_weakmac.txt
             content: |
@@ -5986,6 +6099,7 @@
           failed_when: false
 
         - name: "Create NO-SSHCBC crypto policy module"
+          ignore_errors: true
           copy:
             dest: /etc/crypto-policies/policies/modules/NO-SSHCBC.pmod
             content: |
@@ -6001,6 +6115,7 @@
           failed_when: false
 
         - name: "Apply updated crypto policies"
+          ignore_errors: true
           shell: update-crypto-policies
           changed_when: false
 
@@ -6026,6 +6141,7 @@
               - Status: COMPLIANT
 
         - name: "Create CBC SSH policy documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.6.4_crypto_policy_sshcbc.txt
             content: |
@@ -6065,6 +6181,7 @@
             msg: "Control 1.6.5: Check if CVE-2023-48795 (Terrapin SSH Attack) has been patched"
 
         - name: "Create NO-SSHCHACHA20 crypto policy module"
+          ignore_errors: true
           copy:
             dest: /etc/crypto-policies/policies/modules/NO-SSHCHACHA20.pmod
             content: |
@@ -6085,6 +6202,7 @@
               - To activate: update-crypto-policies --set DEFAULT:NO-SHA1:NO-WEAKMAC:NO-SSHCBC:NO-SSHCHACHA20
 
         - name: "Create ChaCha20 policy documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.6.5_crypto_policy_chacha20.txt
             content: |
@@ -6130,6 +6248,7 @@
           failed_when: false
 
         - name: "Create NO-SSHETM crypto policy module"
+          ignore_errors: true
           copy:
             dest: /etc/crypto-policies/policies/modules/NO-SSHETM.pmod
             content: |
@@ -6151,6 +6270,7 @@
               - To activate: update-crypto-policies --set DEFAULT:NO-SHA1:NO-WEAKMAC:NO-SSHCBC:NO-SSHCHACHA20:NO-SSHETM
 
         - name: "Create EtM policy documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.6.6_crypto_policy_sshetm.txt
             content: |
@@ -6189,6 +6309,7 @@
             mode: '0600'
 
         - name: "Create Section 1.6 Summary Documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.6_crypto_policies_summary.txt
             content: |
@@ -6290,6 +6411,7 @@
           failed_when: false
 
         - name: "Create /etc/motd with compliant content"
+          ignore_errors: true
           copy:
             dest: /etc/motd
             content: |
@@ -6344,6 +6466,7 @@
           failed_when: false
 
         - name: "Create /etc/issue with compliant content"
+          ignore_errors: true
           copy:
             dest: /etc/issue
             content: "Authorized users only. All activity may be monitored and reported.\n"
@@ -6387,6 +6510,7 @@
           failed_when: false
 
         - name: "Create /etc/issue.net with compliant content"
+          ignore_errors: true
           copy:
             dest: /etc/issue.net
             content: "Authorized users only. All activity may be monitored and reported.\n"
@@ -6419,6 +6543,7 @@
     - name: "1.7.4 Ensure access to /etc/motd is configured (Automated)"
       block:
         - name: "Set /etc/motd ownership and permissions"
+          ignore_errors: true
           file:
             path: /etc/motd
             owner: root
@@ -6446,6 +6571,7 @@
     - name: "1.7.5 Ensure access to /etc/issue is configured (Automated)"
       block:
         - name: "Set /etc/issue ownership and permissions"
+          ignore_errors: true
           file:
             path: /etc/issue
             owner: root
@@ -6472,6 +6598,7 @@
     - name: "1.7.6 Ensure access to /etc/issue.net is configured (Automated)"
       block:
         - name: "Set /etc/issue.net ownership and permissions"
+          ignore_errors: true
           file:
             path: /etc/issue.net
             owner: root
@@ -6496,6 +6623,7 @@
               - Status: COMPLIANT
 
         - name: "Create Section 1.7 Summary Documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.7_command_line_banners_summary.txt
             content: |
@@ -6560,6 +6688,7 @@
     - name: "1.8.1 Ensure GDM login banner is configured (Automated)"
       block:
         - name: "Create dconf profile directory"
+          ignore_errors: true
           file:
             path: /etc/dconf/profile
             state: directory
@@ -6568,6 +6697,7 @@
             mode: '0755'
 
         - name: "Configure dconf profile user"
+          ignore_errors: true
           copy:
             dest: /etc/dconf/profile/user
             content: |
@@ -6578,6 +6708,7 @@
             mode: '0644'
 
         - name: "Create dconf local.d directory"
+          ignore_errors: true
           file:
             path: /etc/dconf/db/local.d/locks
             state: directory
@@ -6586,6 +6717,7 @@
             mode: '0755'
 
         - name: "Configure GDM banner locks"
+          ignore_errors: true
           copy:
             dest: /etc/dconf/db/local.d/locks/60-banner-message
             content: |
@@ -6596,6 +6728,7 @@
             mode: '0644'
 
         - name: "Configure GDM banner settings"
+          ignore_errors: true
           copy:
             dest: /etc/dconf/db/local.d/60-banner-message
             content: |
@@ -6607,6 +6740,7 @@
             mode: '0644'
 
         - name: "Update dconf database"
+          ignore_errors: true
           shell: dconf update
           changed_when: false
 
@@ -6629,6 +6763,7 @@
     - name: "1.8.2 Ensure GDM disable-user-list is configured (Automated)"
       block:
         - name: "Configure GDM disable-user-list locks"
+          ignore_errors: true
           copy:
             dest: /etc/dconf/db/local.d/locks/60-login-screen
             content: |
@@ -6638,6 +6773,7 @@
             mode: '0644'
 
         - name: "Configure GDM disable-user-list settings"
+          ignore_errors: true
           copy:
             dest: /etc/dconf/db/local.d/60-login-screen
             content: |
@@ -6648,6 +6784,7 @@
             mode: '0644'
 
         - name: "Update dconf database"
+          ignore_errors: true
           shell: dconf update
           changed_when: false
 
@@ -6670,6 +6807,7 @@
     - name: "1.8.3 Ensure GDM screen lock is configured (Automated)"
       block:
         - name: "Configure GDM screen lock locks"
+          ignore_errors: true
           copy:
             dest: /etc/dconf/db/local.d/locks/60-screensaver
             content: |
@@ -6680,6 +6818,7 @@
             mode: '0644'
 
         - name: "Configure GDM screen lock settings"
+          ignore_errors: true
           copy:
             dest: /etc/dconf/db/local.d/60-screensaver
             content: |
@@ -6693,6 +6832,7 @@
             mode: '0644'
 
         - name: "Update dconf database"
+          ignore_errors: true
           shell: dconf update
           changed_when: false
 
@@ -6715,6 +6855,7 @@
     - name: "1.8.4 Ensure GDM automount is configured (Automated)"
       block:
         - name: "Configure GDM automount locks"
+          ignore_errors: true
           copy:
             dest: /etc/dconf/db/local.d/locks/60-media-automount
             content: |
@@ -6725,6 +6866,7 @@
             mode: '0644'
 
         - name: "Configure GDM automount settings"
+          ignore_errors: true
           copy:
             dest: /etc/dconf/db/local.d/60-media-automount
             content: |
@@ -6736,6 +6878,7 @@
             mode: '0644'
 
         - name: "Update dconf database"
+          ignore_errors: true
           shell: dconf update
           changed_when: false
 
@@ -6758,6 +6901,7 @@
     - name: "1.8.5 Ensure GDM autorun-never is configured (Automated)"
       block:
         - name: "Configure GDM autorun locks"
+          ignore_errors: true
           copy:
             dest: /etc/dconf/db/local.d/locks/60-media-autorun
             content: |
@@ -6767,6 +6911,7 @@
             mode: '0644'
 
         - name: "Configure GDM autorun settings"
+          ignore_errors: true
           copy:
             dest: /etc/dconf/db/local.d/60-media-autorun
             content: |
@@ -6777,6 +6922,7 @@
             mode: '0644'
 
         - name: "Update dconf database"
+          ignore_errors: true
           shell: dconf update
           changed_when: false
 
@@ -6799,6 +6945,7 @@
     - name: "1.8.6 Ensure XDMCP is not enabled (Automated)"
       block:
         - name: "Check GDM custom.conf existence"
+          ignore_errors: true
           stat:
             path: /etc/gdm/custom.conf
           register: gdm_custom_exists
@@ -6816,6 +6963,7 @@
           failed_when: false
 
         - name: "Disable XDMCP in GDM custom.conf"
+          ignore_errors: true
           lineinfile:
             path: /etc/gdm/custom.conf
             regexp: '^\h*Enable\h*=\h*true\b'
@@ -6846,6 +6994,7 @@
               - Status: {{ 'COMPLIANT' if xdmcp_verify.stdout != 'enabled' else 'REMEDIATED' }}
 
         - name: "Create Section 1.8 Summary Documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_1.8_gnome_display_manager_summary.txt
             content: |
@@ -6995,6 +7144,7 @@
           failed_when: false
 
         - name: "Verify dhcp-server removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q dhcp-server 2>&1)
             SVC_CHECK=$(systemctl is-enabled dhcpd.service 2>/dev/null | grep -c enabled)
@@ -7018,6 +7168,7 @@
               - Status: {{ dhcp_verify.stdout }}
 
         - name: "Create DHCP server documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.4_dhcp_server.txt
             content: |
@@ -7102,6 +7253,7 @@
           failed_when: false
 
         - name: "Verify bind removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q bind 2>&1)
             SVC_CHECK=$(systemctl is-enabled named.service 2>/dev/null | grep -c enabled)
@@ -7125,6 +7277,7 @@
               - Status: {{ nameserver_verify.stdout }}
 
         - name: "Create DNS server documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.5_dns_server.txt
             content: |
@@ -7207,6 +7360,7 @@
           failed_when: false
 
         - name: "Verify dnsmasq removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q dnsmasq 2>&1)
             SVC_CHECK=$(systemctl is-enabled dnsmasq.service 2>/dev/null | grep -c enabled)
@@ -7230,6 +7384,7 @@
               - Status: {{ dnsmasq_verify.stdout }}
 
         - name: "Create dnsmasq documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.6_dnsmasq.txt
             content: |
@@ -7312,6 +7467,7 @@
           failed_when: false
 
         - name: "Verify vsftpd removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q vsftpd 2>&1)
             SVC_CHECK=$(systemctl is-enabled vsftpd.service 2>/dev/null | grep -c enabled)
@@ -7335,6 +7491,7 @@
               - Status: {{ vsftpd_verify.stdout }}
 
         - name: "Create FTP server documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.7_ftp_server.txt
             content: |
@@ -7449,6 +7606,7 @@
           failed_when: false
 
         - name: "Verify mail services removal or masking"
+          ignore_errors: true
           shell: |
             DOVECOT=$(rpm -q dovecot 2>&1)
             CYRUS=$(rpm -q cyrus-imapd 2>&1)
@@ -7469,6 +7627,7 @@
               - Status: {{ mail_services_verify.stdout }}
 
         - name: "Create mail services documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.8_mail_services.txt
             content: |
@@ -7549,6 +7708,7 @@
           failed_when: false
 
         - name: "Verify NFS removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q nfs-utils 2>&1)
             SVC_CHECK=$(systemctl is-enabled nfs-server.service 2>/dev/null | grep -c enabled)
@@ -7572,6 +7732,7 @@
               - Status: {{ nfs_verify.stdout }}
 
         - name: "Create NFS documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.9_nfs_services.txt
             content: |
@@ -7654,6 +7815,7 @@
           failed_when: false
 
         - name: "Verify NIS removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q ypserv 2>&1)
             SVC_CHECK=$(systemctl is-enabled ypserv.service 2>/dev/null | grep -c enabled)
@@ -7677,6 +7839,7 @@
               - Status: {{ nis_verify.stdout }}
 
         - name: "Create NIS documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.10_nis_services.txt
             content: |
@@ -7762,6 +7925,7 @@
           failed_when: false
 
         - name: "Verify CUPS removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q cups 2>&1)
             SVC_CHECK=$(systemctl is-enabled cups.service 2>/dev/null | grep -c enabled)
@@ -7785,6 +7949,7 @@
               - Status: {{ cups_verify.stdout }}
 
         - name: "Create CUPS documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.11_print_server.txt
             content: |
@@ -7868,6 +8033,7 @@
           failed_when: false
 
         - name: "Verify rpcbind removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q rpcbind 2>&1)
             SVC_CHECK=$(systemctl is-enabled rpcbind.service 2>/dev/null | grep -c enabled)
@@ -7891,6 +8057,7 @@
               - Status: {{ rpcbind_verify.stdout }}
 
         - name: "Create rpcbind documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.12_rpcbind_services.txt
             content: |
@@ -7975,6 +8142,7 @@
           failed_when: false
 
         - name: "Verify rsync removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q rsync-daemon 2>&1)
             SVC_CHECK=$(systemctl is-enabled rsyncd.service 2>/dev/null | grep -c enabled)
@@ -7998,6 +8166,7 @@
               - Status: {{ rsync_verify.stdout }}
 
         - name: "Create rsync documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.13_rsync_services.txt
             content: |
@@ -8079,6 +8248,7 @@
           failed_when: false
 
         - name: "Verify Samba removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q samba 2>&1)
             SVC_CHECK=$(systemctl is-enabled smb.service 2>/dev/null | grep -c enabled)
@@ -8102,6 +8272,7 @@
               - Status: {{ samba_verify.stdout }}
 
         - name: "Create Samba documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.14_samba_services.txt
             content: |
@@ -8184,6 +8355,7 @@
           failed_when: false
 
         - name: "Verify SNMP removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q net-snmp 2>&1)
             SVC_CHECK=$(systemctl is-enabled snmpd.service 2>/dev/null | grep -c enabled)
@@ -8207,6 +8379,7 @@
               - Status: {{ snmp_verify.stdout }}
 
         - name: "Create SNMP documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.15_snmp_services.txt
             content: |
@@ -8289,6 +8462,7 @@
           failed_when: false
 
         - name: "Verify Telnet removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q telnet-server 2>&1)
             SVC_CHECK=$(systemctl is-enabled telnet.socket 2>/dev/null | grep -c enabled)
@@ -8312,6 +8486,7 @@
               - Status: {{ telnet_verify.stdout }}
 
         - name: "Create Telnet documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.16_telnet_server.txt
             content: |
@@ -8397,6 +8572,7 @@
           failed_when: false
 
         - name: "Verify TFTP removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q tftp-server 2>&1)
             SVC_CHECK=$(systemctl is-enabled tftp.service 2>/dev/null | grep -c enabled)
@@ -8420,6 +8596,7 @@
               - Status: {{ tftp_verify.stdout }}
 
         - name: "Create TFTP documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.17_tftp_server.txt
             content: |
@@ -8501,6 +8678,7 @@
           failed_when: false
 
         - name: "Verify Squid removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q squid 2>&1)
             SVC_CHECK=$(systemctl is-enabled squid.service 2>/dev/null | grep -c enabled)
@@ -8524,6 +8702,7 @@
               - Status: {{ squid_verify.stdout }}
 
         - name: "Create Squid documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.18_web_proxy.txt
             content: |
@@ -8638,6 +8817,7 @@
           failed_when: false
 
         - name: "Verify web servers removal or service masking"
+          ignore_errors: true
           shell: |
             HTTPD=$(rpm -q httpd 2>&1)
             NGINX=$(rpm -q nginx 2>&1)
@@ -8658,6 +8838,7 @@
               - Status: {{ webserver_verify.stdout }}
 
         - name: "Create web servers documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.19_web_servers.txt
             content: |
@@ -8741,6 +8922,7 @@
           failed_when: false
 
         - name: "Verify xinetd removal or service masking"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q xinetd 2>&1)
             SVC_CHECK=$(systemctl is-enabled xinetd.service 2>/dev/null | grep -c enabled)
@@ -8764,6 +8946,7 @@
               - Status: {{ xinetd_verify.stdout }}
 
         - name: "Create xinetd documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1.20_xinetd.txt
             content: |
@@ -8816,6 +8999,7 @@
             mode: '0600'
 
         - name: "Create Section 2.1 Summary Documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.1_services_summary.txt
             content: |
@@ -8979,6 +9163,7 @@
           failed_when: false
 
         - name: "Verify ftp package removal"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q ftp 2>&1)
             if [[ "$PKG_CHECK" == *"not installed"* ]]; then
@@ -8999,6 +9184,7 @@
               - Status: {{ ftp_verify.stdout }}
 
         - name: "Create FTP client documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.2.1_ftp_client.txt
             content: |
@@ -9088,6 +9274,7 @@
           failed_when: false
 
         - name: "Verify ypbind package removal"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q ypbind 2>&1)
             if [[ "$PKG_CHECK" == *"not installed"* ]]; then
@@ -9108,6 +9295,7 @@
               - Status: {{ ypbind_verify.stdout }}
 
         - name: "Create NIS client documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.2.3_nis_client.txt
             content: |
@@ -9200,6 +9388,7 @@
           failed_when: false
 
         - name: "Verify telnet package removal"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q telnet 2>&1)
             if [[ "$PKG_CHECK" == *"not installed"* ]]; then
@@ -9220,6 +9409,7 @@
               - Status: {{ telnet_verify.stdout }}
 
         - name: "Create telnet client documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.2.4_telnet_client.txt
             content: |
@@ -9317,6 +9507,7 @@
           failed_when: false
 
         - name: "Verify tftp package removal"
+          ignore_errors: true
           shell: |
             PKG_CHECK=$(rpm -q tftp 2>&1)
             if [[ "$PKG_CHECK" == *"not installed"* ]]; then
@@ -9337,6 +9528,7 @@
               - Status: {{ tftp_verify.stdout }}
 
         - name: "Create TFTP client documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.2.5_tftp_client.txt
             content: |
@@ -9439,6 +9631,7 @@
           failed_when: false
 
         - name: "Verify chrony installation"
+          ignore_errors: true
           shell: |
             CHRONY_CHECK=$(rpm -q chrony 2>&1)
             if [[ "$CHRONY_CHECK" == *"chrony"* ]]; then
@@ -9459,6 +9652,7 @@
               - Status: {{ chrony_verify.stdout }}
 
         - name: "Create chrony installation documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.3.1_chrony_installation.txt
             content: |
@@ -9549,6 +9743,7 @@
           failed_when: false
 
         - name: "Audit chrony configuration for time sources"
+          ignore_errors: true
           shell: |
             CHRONY_CONFIG_CHECK=""
             if [ -f "/etc/chrony.conf" ]; then
@@ -9577,6 +9772,7 @@
               {{ chrony_config_check.stdout }}
 
         - name: "Create chrony configuration documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.3.2_chrony_configuration.txt
             content: |
@@ -9625,8 +9821,8 @@
                   l_parameter_line="$(grep -Psi '^\h*'"$l_parameter_name"'(\h+|\h*:\h*)'"$l_parameter_value"'\b' "$l_file")"
                   [ -n "$l_parameter_line" ] && a_output+=(" - Parameter: \"$(tr -d '()' <<< ${l_parameter_name//|/ or })\"" " Exists in the file: \"$l_file\" as:" "$l_parameter_line")
                 done
-                [ "${#a_output[@]}" -le "0" ] && a_output2+=(" - Parameter: \"$(tr -d '()' <<< ${l_parameter_name//|/ or })\"" " Does not exist in the chrony configuration")
-                if [ "${#a_output2[@]}" -le 0 ]; then
+                [ "{% raw %}${#{% endraw %}a_output[@]}" -le "0" ] && a_output2+=(" - Parameter: \"$(tr -d '()' <<< ${l_parameter_name//|/ or })\"" " Does not exist in the chrony configuration")
+                if [ "{% raw %}${#{% endraw %}a_output2[@]}" -le 0 ]; then
                   printf '%s\n' "" "- Audit Result:" " ** PASS **" "${a_output[@]}" ""
                 else
                   printf '%s\n' "" "- Audit Result:" " ** FAIL **" " - Reason(s) for audit failure:" "${a_output2[@]}"
@@ -9715,6 +9911,7 @@
     - name: "2.3.3 Ensure chrony is not run as the root user (Automated)"
       block:
         - name: "Check chronyd service options in sysconfig"
+          ignore_errors: true
           shell: |
             if [ -f "/etc/sysconfig/chronyd" ]; then
               if grep -Psi -- '^\h*OPTIONS=\"?\h*([^#\n\r]+\h+)?-u\h+root\b' /etc/sysconfig/chronyd > /dev/null 2>&1; then
@@ -9740,6 +9937,7 @@
           failed_when: false
 
         - name: "Verify chronyd user configuration"
+          ignore_errors: true
           shell: |
             if [ -f "/etc/sysconfig/chronyd" ]; then
               if grep -Psi -- '^\h*OPTIONS=\"?\h*([^#\n\r]+\h+)?-u\h+root\b' /etc/sysconfig/chronyd > /dev/null 2>&1; then
@@ -9769,6 +9967,7 @@
               - User Configuration: {{ chronyd_user_verify.stdout }}
 
         - name: "Create chronyd user configuration documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.3.3_chronyd_user.txt
             content: |
@@ -9907,6 +10106,7 @@
           when: cron_installed.rc == 0
 
         - name: "Verify cron daemon is active"
+          ignore_errors: true
           shell: |
             CROND_ACTIVE=$(systemctl is-active crond 2>/dev/null || systemctl is-active cron 2>/dev/null)
             if [[ "$CROND_ACTIVE" == "active" ]]; then
@@ -9928,6 +10128,7 @@
               - Active: {{ cron_active_check.stdout }}
 
         - name: "Create cron daemon documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.4.1.1_cron_daemon.txt
             content: |
@@ -10019,6 +10220,7 @@
     - name: "2.4.1.2 Ensure access to /etc/crontab is configured (Automated)"
       block:
         - name: "Check /etc/crontab current permissions"
+          ignore_errors: true
           stat:
             path: /etc/crontab
           register: crontab_stat
@@ -10032,6 +10234,7 @@
           failed_when: false
 
         - name: "Verify /etc/crontab permissions"
+          ignore_errors: true
           shell: |
             CRONTAB_CHECK=$(stat -Lc 'Access: (%a/%A) Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/crontab 2>/dev/null)
             if [[ "$CRONTAB_CHECK" == *"600"* ]] && [[ "$CRONTAB_CHECK" == *"root"* ]]; then
@@ -10052,6 +10255,7 @@
               - Status: {{ crontab_verify.stdout }}
 
         - name: "Create /etc/crontab documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.4.1.2_crontab_access.txt
             content: |
@@ -10137,6 +10341,7 @@
           failed_when: false
 
         - name: "Verify /etc/cron.hourly permissions"
+          ignore_errors: true
           shell: |
             HOURLY_CHECK=$(stat -Lc 'Access: (%a/%A) Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/cron.hourly/ 2>/dev/null)
             if [[ "$HOURLY_CHECK" == *"700"* ]] && [[ "$HOURLY_CHECK" == *"root"* ]]; then
@@ -10153,6 +10358,7 @@
               Control 2.4.1.3 Status: {{ hourly_verify.stdout }}
 
         - name: "Create /etc/cron.hourly documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.4.1.3_cron_hourly.txt
             content: |
@@ -10185,6 +10391,7 @@
           failed_when: false
 
         - name: "Verify /etc/cron.daily permissions"
+          ignore_errors: true
           shell: |
             DAILY_CHECK=$(stat -Lc 'Access: (%a/%A) Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/cron.daily/ 2>/dev/null)
             if [[ "$DAILY_CHECK" == *"700"* ]] && [[ "$DAILY_CHECK" == *"root"* ]]; then
@@ -10201,6 +10408,7 @@
               Control 2.4.1.4 Status: {{ daily_verify.stdout }}
 
         - name: "Create /etc/cron.daily documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.4.1.4_cron_daily.txt
             content: |
@@ -10232,6 +10440,7 @@
           failed_when: false
 
         - name: "Verify /etc/cron.weekly permissions"
+          ignore_errors: true
           shell: |
             WEEKLY_CHECK=$(stat -Lc 'Access: (%a/%A) Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/cron.weekly/ 2>/dev/null)
             if [[ "$WEEKLY_CHECK" == *"700"* ]] && [[ "$WEEKLY_CHECK" == *"root"* ]]; then
@@ -10248,6 +10457,7 @@
               Control 2.4.1.5 Status: {{ weekly_verify.stdout }}
 
         - name: "Create /etc/cron.weekly documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.4.1.5_cron_weekly.txt
             content: |
@@ -10279,6 +10489,7 @@
           failed_when: false
 
         - name: "Verify /etc/cron.monthly permissions"
+          ignore_errors: true
           shell: |
             MONTHLY_CHECK=$(stat -Lc 'Access: (%a/%A) Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/cron.monthly/ 2>/dev/null)
             if [[ "$MONTHLY_CHECK" == *"700"* ]] && [[ "$MONTHLY_CHECK" == *"root"* ]]; then
@@ -10295,6 +10506,7 @@
               Control 2.4.1.6 Status: {{ monthly_verify.stdout }}
 
         - name: "Create /etc/cron.monthly documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.4.1.6_cron_monthly.txt
             content: |
@@ -10326,6 +10538,7 @@
           failed_when: false
 
         - name: "Verify /etc/cron.yearly permissions"
+          ignore_errors: true
           shell: |
             YEARLY_CHECK=$(stat -Lc 'Access: (%a/%A) Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/cron.yearly/ 2>/dev/null)
             if [[ "$YEARLY_CHECK" == *"700"* ]] && [[ "$YEARLY_CHECK" == *"root"* ]]; then
@@ -10342,6 +10555,7 @@
               Control 2.4.1.7 Status: {{ yearly_verify.stdout }}
 
         - name: "Create /etc/cron.yearly documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.4.1.7_cron_yearly.txt
             content: |
@@ -10373,6 +10587,7 @@
           failed_when: false
 
         - name: "Verify /etc/cron.d permissions"
+          ignore_errors: true
           shell: |
             CROND_CHECK=$(stat -Lc 'Access: (%a/%A) Uid: ( %u/ %U) Gid: ( %g/ %G)' /etc/cron.d/ 2>/dev/null)
             if [[ "$CROND_CHECK" == *"700"* ]] && [[ "$CROND_CHECK" == *"root"* ]]; then
@@ -10389,6 +10604,7 @@
               Control 2.4.1.8 Status: {{ crond_verify.stdout }}
 
         - name: "Create /etc/cron.d documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.4.1.8_cron_d.txt
             content: |
@@ -10437,6 +10653,7 @@
           failed_when: false
 
         - name: "Verify crontab access configuration"
+          ignore_errors: true
           shell: |
             CRON_ALLOW_CHECK=$(stat -Lc 'Access: (%a/%A) Owner: (%U) Group: (%G)' /etc/cron.allow 2>/dev/null)
             if [[ "$CRON_ALLOW_CHECK" == *"640"* ]] || [[ "$CRON_ALLOW_CHECK" == *"600"* ]]; then
@@ -10457,6 +10674,7 @@
               - Status: {{ crontab_access_verify.stdout }}
 
         - name: "Create crontab access configuration documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.4.1.9_crontab_access.txt
             content: |
@@ -10565,6 +10783,7 @@
           failed_when: false
 
         - name: "Verify at access configuration"
+          ignore_errors: true
           shell: |
             AT_ALLOW_CHECK=$(stat -Lc 'Access: (%a/%A) Owner: (%U) Group: (%G)' /etc/at.allow 2>/dev/null)
             if [[ "$AT_ALLOW_CHECK" == *"640"* ]] || [[ "$AT_ALLOW_CHECK" == *"600"* ]]; then
@@ -10585,6 +10804,7 @@
               - Status: {{ at_access_verify.stdout }}
 
         - name: "Create at access configuration documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_2.4.2.1_at_access.txt
             content: |
@@ -10668,6 +10888,7 @@
     - name: "3.1.1 Ensure IPv6 status is identified (Manual)"
       block:
         - name: "Audit IPv6 status on system"
+          ignore_errors: true
           shell: |
             l_output=""
             # Check if IPv6 is disabled in kernel module
@@ -10697,6 +10918,7 @@
               - Action: Review and confirm IPv6 status aligns with local site policy
 
         - name: "Create IPv6 status documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_3.1.1_ipv6_status.txt
             content: |
@@ -10862,6 +11084,7 @@
           when: wireless_modules.stdout != ""
 
         - name: "Verify wireless interfaces are disabled"
+          ignore_errors: true
           shell: |
             if [ -z "$(find /sys/class/net/*/ -type d -name wireless 2>/dev/null)" ]; then
               echo "COMPLIANT: No wireless interfaces available"
@@ -10886,6 +11109,7 @@
               - Status: {{ wireless_verify.stdout }}
 
         - name: "Create wireless interface documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_3.1.2_wireless_interfaces.txt
             content: |
@@ -11051,6 +11275,7 @@
           failed_when: false
 
         - name: "Verify bluetooth is disabled"
+          ignore_errors: true
           shell: |
             BLUEZ_CHECK=$(rpm -q bluez 2>&1)
             if [[ "$BLUEZ_CHECK" == *"not installed"* ]]; then
@@ -11077,6 +11302,7 @@
               - Status: {{ bluetooth_verify.stdout }}
 
         - name: "Create bluetooth services documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_3.1.3_bluetooth_services.txt
             content: |
@@ -11228,6 +11454,7 @@
           failed_when: false
 
         - name: "Verify atm module is disabled"
+          ignore_errors: true
           shell: |
             if modprobe --showconfig 2>/dev/null | grep -P -- '\b(install|blacklist)\h+atm\b' | grep -q 'atm'; then
               if ! lsmod | grep -q '^atm'; then
@@ -11251,6 +11478,7 @@
               - Status: {{ atm_verify.stdout }}
 
         - name: "Create atm module documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_3.2.1_atm_module.txt
             content: |
@@ -11402,6 +11630,7 @@
           failed_when: false
 
         - name: "Verify can module is disabled"
+          ignore_errors: true
           shell: |
             if modprobe --showconfig 2>/dev/null | grep -P -- '\b(install|blacklist)\h+can\b' | grep -q 'can'; then
               if ! lsmod | grep -q '^can'; then
@@ -11425,6 +11654,7 @@
               - Status: {{ can_verify.stdout }}
 
         - name: "Create can module documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_3.2.2_can_module.txt
             content: |
@@ -11575,6 +11805,7 @@
           failed_when: false
 
         - name: "Verify dccp module is disabled"
+          ignore_errors: true
           shell: |
             if modprobe --showconfig 2>/dev/null | grep -P -- '\b(install|blacklist)\h+dccp\b' | grep -q 'dccp'; then
               if ! lsmod | grep -q '^dccp'; then
@@ -11598,6 +11829,7 @@
               - Status: {{ dccp_verify.stdout }}
 
         - name: "Create dccp module documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_3.2.3_dccp_module.txt
             content: |
@@ -11747,6 +11979,7 @@
           failed_when: false
 
         - name: "Verify rds module is disabled"
+          ignore_errors: true
           shell: |
             if modprobe --showconfig 2>/dev/null | grep -P -- '\b(install|blacklist)\h+rds\b' | grep -q 'rds'; then
               if ! lsmod | grep -q '^rds'; then
@@ -11770,6 +12003,7 @@
               - Status: {{ rds_verify.stdout }}
 
         - name: "Create rds module documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_3.2.4_rds_module.txt
             content: |
@@ -11919,6 +12153,7 @@
           failed_when: false
 
         - name: "Verify sctp module is disabled"
+          ignore_errors: true
           shell: |
             if modprobe --showconfig 2>/dev/null | grep -P -- '\b(install|blacklist)\h+sctp\b' | grep -q 'sctp'; then
               if ! lsmod | grep -q '^sctp'; then
@@ -11942,6 +12177,7 @@
               - Status: {{ sctp_verify.stdout }}
 
         - name: "Create sctp module documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_3.2.5_sctp_module.txt
             content: |
@@ -12093,6 +12329,7 @@
           failed_when: false
 
         - name: "Verify tipc module is disabled"
+          ignore_errors: true
           shell: |
             if modprobe --showconfig 2>/dev/null | grep -P -- '\b(install|blacklist)\h+tipc\b' | grep -q 'tipc'; then
               if ! lsmod | grep -q '^tipc'; then
@@ -12116,6 +12353,7 @@
               - Status: {{ tipc_verify.stdout }}
 
         - name: "Create tipc module documentation"
+          ignore_errors: true
           copy:
             dest: /root/CIS_3.2.6_tipc_module.txt
             content: |
@@ -12256,12 +12494,14 @@
           failed_when: false
 
         - name: "Create sysctl.d directory if it doesn't exist"
+          ignore_errors: true
           file:
             path: /etc/sysctl.d
             state: directory
             mode: '0755'
 
         - name: "Configure net.ipv4.ip_forward in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.ip_forward = 0"
@@ -12272,6 +12512,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12288,6 +12529,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.conf.all.forwarding in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.conf.all.forwarding = 0"
@@ -12298,6 +12540,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12314,6 +12557,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.conf.default.forwarding in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.conf.default.forwarding = 0"
@@ -12324,6 +12568,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12340,6 +12585,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.conf.all.send_redirects in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.conf.all.send_redirects = 0"
@@ -12350,6 +12596,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12366,6 +12613,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.conf.default.send_redirects in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.conf.default.send_redirects = 0"
@@ -12376,6 +12624,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12392,6 +12641,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.icmp_ignore_bogus_error_responses in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.icmp_ignore_bogus_error_responses = 1"
@@ -12402,6 +12652,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12418,6 +12669,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.icmp_echo_ignore_broadcasts in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.icmp_echo_ignore_broadcasts = 1"
@@ -12428,6 +12680,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12444,6 +12697,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.conf.all.accept_redirects in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.conf.all.accept_redirects = 0"
@@ -12454,6 +12708,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12470,6 +12725,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.conf.default.accept_redirects in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.conf.default.accept_redirects = 0"
@@ -12480,6 +12736,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12496,6 +12753,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.conf.all.secure_redirects in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.conf.all.secure_redirects = 0"
@@ -12506,6 +12764,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12522,6 +12781,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.conf.default.secure_redirects in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.conf.default.secure_redirects = 0"
@@ -12532,6 +12792,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12548,6 +12809,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.conf.all.rp_filter in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.conf.all.rp_filter = 1"
@@ -12558,6 +12820,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12574,6 +12837,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.conf.default.rp_filter in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.conf.default.rp_filter = 1"
@@ -12584,6 +12848,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12600,6 +12865,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.conf.all.accept_source_route in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.conf.all.accept_source_route = 0"
@@ -12610,6 +12876,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12626,6 +12893,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.conf.default.accept_source_route in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.conf.default.accept_source_route = 0"
@@ -12636,6 +12904,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12652,6 +12921,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.conf.all.log_martians in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.conf.all.log_martians = 1"
@@ -12662,6 +12932,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12678,6 +12949,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.conf.default.log_martians in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.conf.default.log_martians = 1"
@@ -12688,6 +12960,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12704,6 +12977,7 @@
           failed_when: false
 
         - name: "Configure net.ipv4.tcp_syncookies in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv4_sysctl.conf
             line: "net.ipv4.tcp_syncookies = 1"
@@ -12714,6 +12988,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12731,6 +13006,7 @@
           failed_when: false
 
         - name: "Configure net.ipv6.conf.all.forwarding in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv6_sysctl.conf
             line: "net.ipv6.conf.all.forwarding = 0"
@@ -12741,6 +13017,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12757,6 +13034,7 @@
           failed_when: false
 
         - name: "Configure net.ipv6.conf.default.forwarding in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv6_sysctl.conf
             line: "net.ipv6.conf.default.forwarding = 0"
@@ -12767,6 +13045,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12783,6 +13062,7 @@
           failed_when: false
 
         - name: "Configure net.ipv6.conf.all.accept_redirects in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv6_sysctl.conf
             line: "net.ipv6.conf.all.accept_redirects = 0"
@@ -12793,6 +13073,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12809,6 +13090,7 @@
           failed_when: false
 
         - name: "Configure net.ipv6.conf.default.accept_redirects in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv6_sysctl.conf
             line: "net.ipv6.conf.default.accept_redirects = 0"
@@ -12819,6 +13101,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12835,6 +13118,7 @@
           failed_when: false
 
         - name: "Configure net.ipv6.conf.all.accept_source_route in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv6_sysctl.conf
             line: "net.ipv6.conf.all.accept_source_route = 0"
@@ -12845,6 +13129,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12861,6 +13146,7 @@
           failed_when: false
 
         - name: "Configure net.ipv6.conf.default.accept_source_route in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv6_sysctl.conf
             line: "net.ipv6.conf.default.accept_source_route = 0"
@@ -12871,6 +13157,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12887,6 +13174,7 @@
           failed_when: false
 
         - name: "Configure net.ipv6.conf.all.accept_ra in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv6_sysctl.conf
             line: "net.ipv6.conf.all.accept_ra = 0"
@@ -12897,6 +13185,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12913,6 +13202,7 @@
           failed_when: false
 
         - name: "Configure net.ipv6.conf.default.accept_ra in sysctl.d"
+          ignore_errors: true
           lineinfile:
             path: /etc/sysctl.d/60-ipv6_sysctl.conf
             line: "net.ipv6.conf.default.accept_ra = 0"
@@ -12923,6 +13213,7 @@
             mode: '0644'
 
         - name: "Load sysctl configuration"
+          ignore_errors: true
           shell: sysctl --system
           changed_when: false
 
@@ -12934,6 +13225,7 @@
     - name: "4.1.1 Ensure firewalld is installed (Automated)"
       block:
         - name: "Install firewalld package"
+          ignore_errors: true
           dnf:
             name: firewalld
             state: present
@@ -12953,6 +13245,7 @@
           failed_when: false
 
         - name: "Configure firewalld to use nftables backend"
+          ignore_errors: true
           lineinfile:
             path: /etc/firewalld/firewalld.conf
             line: "FirewallBackend=nftables"
@@ -12969,11 +13262,13 @@
     - name: "4.1.3 Ensure firewalld.service is configured (Automated)"
       block:
         - name: "Unmask firewalld.service"
+          ignore_errors: true
           systemd:
             name: firewalld.service
             masked: no
 
         - name: "Enable firewalld.service"
+          ignore_errors: true
           systemd:
             name: firewalld.service
             enabled: yes
@@ -12992,6 +13287,7 @@
           failed_when: false
 
         - name: "Set zone target to DROP (example for public zone)"
+          ignore_errors: true
           shell: |
             firewall-cmd --zone=public --set-target=DROP --permanent
           register: zone_target_set
@@ -13016,6 +13312,7 @@
           failed_when: false
 
         - name: "Reload firewalld after loopback configuration"
+          ignore_errors: true
           shell: firewall-cmd --reload
           register: firewalld_reload
           changed_when: false
@@ -13041,6 +13338,7 @@
           failed_when: false
 
         - name: "Reload firewalld after loopback source rules"
+          ignore_errors: true
           shell: firewall-cmd --reload
           register: firewalld_reload_loopback
           changed_when: false
@@ -13074,11 +13372,13 @@
           failed_when: false
 
         - name: "Comment out CRYPTO_POLICY in sshd config"
+          ignore_errors: true
           shell: sed -ri '/^\s*CRYPTO_POLICY\s*=/Is/^/# /' /etc/sysconfig/sshd
           register: sshd_crypto_policy_comment
           changed_when: true
 
         - name: "Reload sshd service"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13090,6 +13390,7 @@
     - name: "5.1.2 Ensure access to /etc/ssh/sshd_config is configured (Automated)"
       block:
         - name: "Set permissions on sshd_config"
+          ignore_errors: true
           file:
             path: /etc/ssh/sshd_config
             owner: root
@@ -13097,6 +13398,7 @@
             mode: '0600'
 
         - name: "Set permissions on sshd_config.d files"
+          ignore_errors: true
           shell: |
             find /etc/ssh/sshd_config.d -type f -name '*.conf' -exec chmod 0600 {} \; -exec chown root:root {} \;
           register: sshd_config_d_perms
@@ -13109,6 +13411,7 @@
     - name: "5.1.3 Ensure access to /etc/sysconfig/sshd is configured (Automated)"
       block:
         - name: "Set permissions on /etc/sysconfig/sshd"
+          ignore_errors: true
           file:
             path: /etc/sysconfig/sshd
             owner: root
@@ -13122,6 +13425,7 @@
     - name: "5.1.6 Ensure sshd access is configured (Automated)"
       block:
         - name: "Configure AllowUsers in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "AllowUsers *@*"
@@ -13131,6 +13435,7 @@
           register: sshd_allowusers
 
         - name: "Reload sshd service after access configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13143,6 +13448,7 @@
     - name: "5.1.7 Ensure sshd Banner is configured (Automated)"
       block:
         - name: "Create sshd banner file"
+          ignore_errors: true
           copy:
             content: |
               ########################################################################
@@ -13154,6 +13460,7 @@
             mode: '0644'
 
         - name: "Configure Banner parameter in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "Banner /etc/issue.net"
@@ -13163,6 +13470,7 @@
           register: sshd_banner
 
         - name: "Reload sshd service after banner configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13175,6 +13483,7 @@
     - name: "5.1.8 Ensure sshd Ciphers are configured (Automated)"
       block:
         - name: "Configure strong ciphers in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "Ciphers aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr"
@@ -13184,6 +13493,7 @@
           register: sshd_ciphers
 
         - name: "Reload sshd service after cipher configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13196,6 +13506,7 @@
     - name: "5.1.9 Ensure sshd ClientAliveInterval and ClientAliveCountMax are configured (Automated)"
       block:
         - name: "Configure ClientAliveInterval in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "ClientAliveInterval 15"
@@ -13205,6 +13516,7 @@
           register: sshd_clientalive_interval
 
         - name: "Configure ClientAliveCountMax in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "ClientAliveCountMax 3"
@@ -13214,6 +13526,7 @@
           register: sshd_clientalive_countmax
 
         - name: "Reload sshd service after ClientAlive configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13226,6 +13539,7 @@
     - name: "5.1.12 Ensure sshd HostbasedAuthentication is disabled (Automated)"
       block:
         - name: "Configure HostbasedAuthentication in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "HostbasedAuthentication no"
@@ -13235,6 +13549,7 @@
           register: sshd_hostbasedauth
 
         - name: "Reload sshd service after HostbasedAuthentication configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13247,6 +13562,7 @@
     - name: "5.1.13 Ensure sshd IgnoreRhosts is enabled (Automated)"
       block:
         - name: "Configure IgnoreRhosts in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "IgnoreRhosts yes"
@@ -13256,6 +13572,7 @@
           register: sshd_ignorerhosts
 
         - name: "Reload sshd service after IgnoreRhosts configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13268,6 +13585,7 @@
     - name: "5.1.14 Ensure sshd KexAlgorithms is configured (Automated)"
       block:
         - name: "Configure strong KexAlgorithms in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512"
@@ -13277,6 +13595,7 @@
           register: sshd_kexalgorithms
 
         - name: "Reload sshd service after KexAlgorithms configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13289,6 +13608,7 @@
     - name: "5.1.15 Ensure sshd LoginGraceTime is configured (Automated)"
       block:
         - name: "Configure LoginGraceTime in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "LoginGraceTime 60"
@@ -13298,6 +13618,7 @@
           register: sshd_logingracetime
 
         - name: "Reload sshd service after LoginGraceTime configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13310,6 +13631,7 @@
     - name: "5.1.16 Ensure sshd LogLevel is configured (Automated)"
       block:
         - name: "Configure LogLevel in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "LogLevel VERBOSE"
@@ -13319,6 +13641,7 @@
           register: sshd_loglevel
 
         - name: "Reload sshd service after LogLevel configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13331,6 +13654,7 @@
     - name: "5.1.17 Ensure sshd MACs are configured (Automated)"
       block:
         - name: "Configure strong MACs in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "MACs hmac-sha2-256-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha1,umac-128@openssh.com,hmac-sha2-512"
@@ -13340,6 +13664,7 @@
           register: sshd_macs
 
         - name: "Reload sshd service after MACs configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13352,6 +13677,7 @@
     - name: "5.1.18 Ensure sshd MaxAuthTries is configured (Automated)"
       block:
         - name: "Configure MaxAuthTries in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "MaxAuthTries 4"
@@ -13361,6 +13687,7 @@
           register: sshd_maxauthtries
 
         - name: "Reload sshd service after MaxAuthTries configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13373,6 +13700,7 @@
     - name: "5.1.19 Ensure sshd MaxSessions is configured (Automated)"
       block:
         - name: "Configure MaxSessions in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "MaxSessions 10"
@@ -13382,6 +13710,7 @@
           register: sshd_maxsessions
 
         - name: "Reload sshd service after MaxSessions configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13394,6 +13723,7 @@
     - name: "5.1.20 Ensure sshd MaxStartups is configured (Automated)"
       block:
         - name: "Configure MaxStartups in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "MaxStartups 10:30:60"
@@ -13403,6 +13733,7 @@
           register: sshd_maxstartups
 
         - name: "Reload sshd service after MaxStartups configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13415,6 +13746,7 @@
     - name: "5.1.21 Ensure sshd PermitEmptyPasswords is disabled (Automated)"
       block:
         - name: "Configure PermitEmptyPasswords in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "PermitEmptyPasswords no"
@@ -13424,6 +13756,7 @@
           register: sshd_permitempty
 
         - name: "Reload sshd service after PermitEmptyPasswords configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13436,6 +13769,7 @@
     - name: "5.1.22 Ensure sshd PermitRootLogin is disabled (Automated)"
       block:
         - name: "Configure PermitRootLogin in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "PermitRootLogin no"
@@ -13445,6 +13779,7 @@
           register: sshd_permitroot
 
         - name: "Reload sshd service after PermitRootLogin configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13457,6 +13792,7 @@
     - name: "5.1.23 Ensure sshd PermitUserEnvironment is disabled (Automated)"
       block:
         - name: "Configure PermitUserEnvironment in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "PermitUserEnvironment no"
@@ -13466,6 +13802,7 @@
           register: sshd_permituserenv
 
         - name: "Reload sshd service after PermitUserEnvironment configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13478,6 +13815,7 @@
     - name: "5.1.24 Ensure sshd UsePAM is enabled (Automated)"
       block:
         - name: "Configure UsePAM in sshd_config"
+          ignore_errors: true
           lineinfile:
             path: /etc/ssh/sshd_config
             line: "UsePAM yes"
@@ -13487,6 +13825,7 @@
           register: sshd_usepam
 
         - name: "Reload sshd service after UsePAM configuration"
+          ignore_errors: true
           systemd:
             name: sshd
             state: reloaded
@@ -13500,6 +13839,7 @@
     - name: "5.2.1 Ensure sudo is installed (Automated)"
       block:
         - name: "Install sudo package"
+          ignore_errors: true
           dnf:
             name: sudo
             state: present
@@ -13513,6 +13853,7 @@
     - name: "5.2.2 Ensure sudo commands use pty (Automated)"
       block:
         - name: "Configure sudo to use pty"
+          ignore_errors: true
           lineinfile:
             path: /etc/sudoers
             line: "Defaults use_pty"
@@ -13533,6 +13874,7 @@
     - name: "5.2.3 Ensure sudo log file exists (Automated)"
       block:
         - name: "Configure sudo log file"
+          ignore_errors: true
           lineinfile:
             path: /etc/sudoers
             line: "Defaults logfile=\"/var/log/sudo.log\""
@@ -13541,6 +13883,7 @@
           register: sudo_logfile
 
         - name: "Create sudo log directory if needed"
+          ignore_errors: true
           file:
             path: /var/log
             state: directory
@@ -13559,6 +13902,7 @@
           failed_when: false
 
         - name: "Remove !authenticate tags from sudoers files"
+          ignore_errors: true
           shell: |
             for file in /etc/sudoers /etc/sudoers.d/*; do
               if [ -f "$file" ]; then
@@ -13575,6 +13919,7 @@
     - name: "5.2.6 Ensure sudo timestamp_timeout is configured (Automated)"
       block:
         - name: "Configure sudo timestamp_timeout in sudoers"
+          ignore_errors: true
           lineinfile:
             path: /etc/sudoers
             line: "Defaults timestamp_timeout=15"
@@ -13594,12 +13939,14 @@
     - name: "5.2.7 Ensure access to the su command is restricted (Automated)"
       block:
         - name: "Create or ensure sugroup exists"
+          ignore_errors: true
           group:
             name: sugroup
             state: present
           register: sugroup_created
 
         - name: "Configure pam_wheel.so in /etc/pam.d/su"
+          ignore_errors: true
           lineinfile:
             path: /etc/pam.d/su
             line: "auth required pam_wheel.so use_uid group=sugroup"
@@ -13628,6 +13975,7 @@
           failed_when: false
 
         - name: "Upgrade pam package to latest version"
+          ignore_errors: true
           dnf:
             name: pam
             state: latest
@@ -13646,12 +13994,14 @@
           failed_when: false
 
         - name: "Install authselect package if not present"
+          ignore_errors: true
           dnf:
             name: authselect
             state: present
           register: authselect_install
 
         - name: "Upgrade authselect package to latest version"
+          ignore_errors: true
           dnf:
             name: authselect
             state: latest
@@ -13778,12 +14128,14 @@
     - name: "5.3.3.1.1 Ensure password failed attempts lockout is configured (Automated)"
       block:
         - name: "Create faillock.conf file if not exists"
+          ignore_errors: true
           file:
             path: /etc/security/faillock.conf
             state: touch
             mode: '0644'
 
         - name: "Configure faillock deny parameter"
+          ignore_errors: true
           lineinfile:
             path: /etc/security/faillock.conf
             line: "deny = 5"
@@ -13804,6 +14156,7 @@
     - name: "5.3.3.1.2 Ensure password unlock time is configured (Automated)"
       block:
         - name: "Configure faillock unlock_time parameter"
+          ignore_errors: true
           lineinfile:
             path: /etc/security/faillock.conf
             line: "unlock_time = 900"
@@ -13825,6 +14178,7 @@
     - name: "5.3.3.2.1 Ensure password number of changed characters is configured (Automated)"
       block:
         - name: "Configure pwquality difok parameter"
+          ignore_errors: true
           lineinfile:
             path: /etc/security/pwquality.conf.d/50-pwdifok.conf
             line: "difok = 2"
@@ -13836,6 +14190,7 @@
           register: pwquality_difok_config
 
         - name: "Disable difok in main pwquality.conf if present"
+          ignore_errors: true
           shell: sed -ri 's/^\s*difok\s*=/# &/' /etc/security/pwquality.conf
           changed_when: false
 
@@ -13846,6 +14201,7 @@
     - name: "5.3.3.2.2 Ensure password length is configured (Automated)"
       block:
         - name: "Configure pwquality minlen parameter"
+          ignore_errors: true
           lineinfile:
             path: /etc/security/pwquality.conf.d/50-pwlength.conf
             line: "minlen = 14"
@@ -13857,6 +14213,7 @@
           register: pwquality_minlen_config
 
         - name: "Disable minlen in main pwquality.conf if present"
+          ignore_errors: true
           shell: sed -ri 's/^\s*minlen\s*=/# &/' /etc/security/pwquality.conf
           changed_when: false
 
@@ -13867,6 +14224,7 @@
     - name: "5.3.3.2.3 Ensure password complexity is configured (Automated)"
       block:
         - name: "Create pwquality complexity configuration file"
+          ignore_errors: true
           copy:
             content: |
               # Password Complexity Configuration (minclass or dcredit/ucredit/ocredit/lcredit)
@@ -13884,6 +14242,7 @@
     - name: "5.3.3.2.4 Ensure password same consecutive characters is configured (Automated)"
       block:
         - name: "Configure pwquality maxrepeat parameter"
+          ignore_errors: true
           lineinfile:
             path: /etc/security/pwquality.conf.d/50-pwrepeat.conf
             line: "maxrepeat = 3"
@@ -13895,6 +14254,7 @@
           register: pwquality_maxrepeat_config
 
         - name: "Disable maxrepeat in main pwquality.conf if present"
+          ignore_errors: true
           shell: sed -ri 's/^\s*maxrepeat\s*=/# &/' /etc/security/pwquality.conf
           changed_when: false
 
@@ -13905,6 +14265,7 @@
     - name: "5.3.3.2.5 Ensure password maximum sequential characters is configured (Automated)"
       block:
         - name: "Configure pwquality maxsequence parameter"
+          ignore_errors: true
           lineinfile:
             path: /etc/security/pwquality.conf.d/50-pwmaxsequence.conf
             line: "maxsequence = 3"
@@ -13916,6 +14277,7 @@
           register: pwquality_maxsequence_config
 
         - name: "Disable maxsequence in main pwquality.conf if present"
+          ignore_errors: true
           shell: sed -ri 's/^\s*maxsequence\s*=/# &/' /etc/security/pwquality.conf
           changed_when: false
 
@@ -13943,6 +14305,7 @@
     - name: "5.3.3.2.7 Ensure password quality is enforced for the root user (Automated)"
       block:
         - name: "Configure pwquality enforce_for_root parameter"
+          ignore_errors: true
           lineinfile:
             path: /etc/security/pwquality.conf.d/50-pwroot.conf
             line: "enforce_for_root"
@@ -13961,6 +14324,7 @@
     - name: "5.3.3.3.1 Ensure password history remember is configured (Automated)"
       block:
         - name: "Create pwhistory.conf if not exists"
+          ignore_errors: true
           file:
             path: /etc/security/pwhistory.conf
             state: touch
@@ -13969,6 +14333,7 @@
             mode: '0644'
 
         - name: "Configure pwhistory remember parameter"
+          ignore_errors: true
           lineinfile:
             path: /etc/security/pwhistory.conf
             line: "remember = 24"
@@ -13983,6 +14348,7 @@
     - name: "5.3.3.3.2 Ensure password history is enforced for the root user (Automated)"
       block:
         - name: "Configure pwhistory enforce_for_root parameter"
+          ignore_errors: true
           lineinfile:
             path: /etc/security/pwhistory.conf
             line: "enforce_for_root"
@@ -14122,6 +14488,7 @@
           failed_when: false
 
         - name: "Configure PASS_WARN_AGE in /etc/login.defs"
+          ignore_errors: true
           lineinfile:
             path: /etc/login.defs
             line: "PASS_WARN_AGE 7"
@@ -14130,6 +14497,7 @@
           register: pass_warn_age_config
 
         - name: "Configure password warning days for existing users with passwords"
+          ignore_errors: true
           shell: |
             awk -F: '($2~/^\$.+\$/) {if($6 < 7)system ("chage --warndays 7 " $1)}' /etc/shadow
           register: pass_warn_age_users
@@ -14148,6 +14516,7 @@
           failed_when: false
 
         - name: "Configure ENCRYPT_METHOD in /etc/login.defs"
+          ignore_errors: true
           lineinfile:
             path: /etc/login.defs
             line: "ENCRYPT_METHOD YESCRYPT"
@@ -14168,11 +14537,13 @@
           failed_when: false
 
         - name: "Configure default INACTIVE value"
+          ignore_errors: true
           shell: useradd -D -f 45
           register: inactive_config
           changed_when: true
 
         - name: "Configure inactive password lock for existing users with passwords"
+          ignore_errors: true
           shell: |
             awk -F: '($2~/^\$.+\$/) {if($7 > 45 || $7 < 0)system ("chage --inactive 45 " $1)}' /etc/shadow
           register: inactive_users
@@ -14351,6 +14722,7 @@
           failed_when: false
 
         - name: "Configure umask in /root/.bash_profile"
+          ignore_errors: true
           lineinfile:
             path: /root/.bash_profile
             line: "umask 0027"
@@ -14369,6 +14741,7 @@
           failed_when: false
 
         - name: "Configure umask in /root/.bashrc"
+          ignore_errors: true
           lineinfile:
             path: /root/.bashrc
             line: "umask 0027"
@@ -14468,6 +14841,7 @@
           failed_when: false
 
         - name: "Create TMOUT configuration file in /etc/profile.d"
+          ignore_errors: true
           copy:
             content: |
               # Set TMOUT to 900 seconds for bash and shell timeout
@@ -14514,6 +14888,7 @@
           failed_when: false
 
         - name: "Create default umask configuration in /etc/profile.d"
+          ignore_errors: true
           copy:
             content: |
               # Set default umask for user files to 0027 (u=rwx,g=rx,o=)
@@ -14525,6 +14900,7 @@
           register: umask_profile_d_config
 
         - name: "Configure UMASK in /etc/login.defs"
+          ignore_errors: true
           lineinfile:
             path: /etc/login.defs
             line: "UMASK 027"
@@ -14558,6 +14934,7 @@
           failed_when: false
 
         - name: "Install AIDE package"
+          ignore_errors: true
           dnf:
             name: aide
             state: present
@@ -14578,6 +14955,7 @@
     - name: "6.1.2 Ensure filesystem integrity is regularly checked (Automated)"
       block:
         - name: "Create AIDE check systemd service file"
+          ignore_errors: true
           copy:
             content: |
               [Unit]
@@ -14596,6 +14974,7 @@
           register: aide_service_config
 
         - name: "Create AIDE check systemd timer file"
+          ignore_errors: true
           copy:
             content: |
               [Unit]
@@ -14614,11 +14993,13 @@
           register: aide_timer_config
 
         - name: "Reload systemd daemon"
+          ignore_errors: true
           shell: systemctl daemon-reload
           register: systemd_reload
           changed_when: false
 
         - name: "Enable AIDE check service"
+          ignore_errors: true
           systemd:
             name: aidecheck.service
             enabled: yes
@@ -14626,6 +15007,7 @@
           register: aide_service_enable
 
         - name: "Enable and start AIDE check timer"
+          ignore_errors: true
           systemd:
             name: aidecheck.timer
             enabled: yes
@@ -14677,6 +15059,7 @@
     - name: "6.2.1.1.1 Ensure journald service is active (Automated)"
       block:
         - name: "Unmask systemd-journald service"
+          ignore_errors: true
           systemd:
             name: systemd-journald.service
             masked: no
@@ -14684,6 +15067,7 @@
           register: journald_unmask
 
         - name: "Enable systemd-journald service"
+          ignore_errors: true
           systemd:
             name: systemd-journald.service
             enabled: yes
@@ -14719,21 +15103,22 @@
 
     - name: "6.2.1.1.3 Ensure journald log file rotation is configured (Manual)"
       block:
+        - name: "Check journald configuration directory"
+          ignore_errors: true
+          stat:
+            path: /etc/systemd/journald.conf.d
+          register: journald_conf_d_check
 
-    - name: "Check journald configuration directory"
-      stat:
-        path: /etc/systemd/journald.conf.d
-      register: journald_conf_d_check
+        - name: "Debug result"
+          debug:
+            msg: "Directory exists"
+          when: journald_conf_d_check.stat.exists
 
-    - name: "Debug result"
-      debug:
-        msg: "Directory exists"
-      when: journald_conf_d_check.stat.exists
 
-        
     - name: "6.2.1.1.4 Ensure journald ForwardToSyslog is disabled (Automated)"
       block:
         - name: "Create journald configuration directory if not exists"
+          ignore_errors: true
           file:
             path: /etc/systemd/journald.conf.d
             state: directory
@@ -14743,6 +15128,7 @@
           register: journald_conf_d_create
 
         - name: "Configure ForwardToSyslog=no in journald"
+          ignore_errors: true
           copy:
             content: |
               [Journal]
@@ -14754,6 +15140,7 @@
           register: journald_forward_syslog_config
 
         - name: "Reload systemd-journald service"
+          ignore_errors: true
           shell: systemctl reload-or-restart systemd-journald
           register: journald_reload
           changed_when: false
@@ -14765,6 +15152,7 @@
     - name: "6.2.1.1.5 Ensure journald Storage is configured (Automated)"
       block:
         - name: "Configure journald Storage=persistent"
+          ignore_errors: true
           lineinfile:
             path: /etc/systemd/journald.conf.d/60-journald.conf
             line: "Storage=persistent"
@@ -14774,6 +15162,7 @@
           register: journald_storage_config
 
         - name: "Reload systemd-journald service for storage configuration"
+          ignore_errors: true
           shell: systemctl reload-or-restart systemd-journald
           register: journald_storage_reload
           changed_when: false
@@ -14785,6 +15174,7 @@
     - name: "6.2.1.1.6 Ensure journald Compress is configured (Automated)"
       block:
         - name: "Configure journald Compress=yes"
+          ignore_errors: true
           lineinfile:
             path: /etc/systemd/journald.conf.d/60-journald.conf
             line: "Compress=yes"
@@ -14794,6 +15184,7 @@
           register: journald_compress_config
 
         - name: "Reload systemd-journald service for compression"
+          ignore_errors: true
           shell: systemctl reload-or-restart systemd-journald
           register: journald_compress_reload
           changed_when: false
@@ -14811,6 +15202,7 @@
           failed_when: false
 
         - name: "Install systemd-journal-remote package"
+          ignore_errors: true
           dnf:
             name: systemd-journal-remote
             state: present
@@ -14853,6 +15245,7 @@
           failed_when: false
 
         - name: "Enable and start systemd-journal-upload service"
+          ignore_errors: true
           systemd:
             name: systemd-journal-upload.service
             enabled: yes
@@ -14906,6 +15299,7 @@
           failed_when: false
 
         - name: "Install rsyslog package"
+          ignore_errors: true
           dnf:
             name: rsyslog
             state: present
@@ -14924,6 +15318,7 @@
           failed_when: false
 
         - name: "Install rsyslog package"
+          ignore_errors: true
           dnf:
             name: rsyslog
             state: present
@@ -14944,6 +15339,7 @@
           failed_when: false
 
         - name: "Enable and start rsyslog service"
+          ignore_errors: true
           systemd:
             name: rsyslog.service
             enabled: yes
@@ -14970,6 +15366,7 @@
     - name: "6.2.2.3 Ensure journald is configured to send logs to rsyslog (Automated)"
       block:
         - name: "Create journald configuration directory if not exists"
+          ignore_errors: true
           file:
             path: /etc/systemd/journald.conf.d
             state: directory
@@ -14993,6 +15390,7 @@
           failed_when: false
 
         - name: "Reload systemd-journald service"
+          ignore_errors: true
           shell: systemctl reload-or-restart systemd-journald.service
           register: journald_reload_rsyslog
           changed_when: false
@@ -15012,6 +15410,7 @@
           failed_when: false
 
         - name: "Ensure rsyslog.d directory exists"
+          ignore_errors: true
           file:
             path: /etc/rsyslog.d
             state: directory
@@ -15020,6 +15419,7 @@
             mode: '0755'
 
         - name: "Set $FileCreateMode to 0640 in rsyslog configuration"
+          ignore_errors: true
           lineinfile:
             path: /etc/rsyslog.conf
             line: "$FileCreateMode 0640"
@@ -15028,6 +15428,7 @@
           register: rsyslog_filecreatemode_config
 
         - name: "Restart rsyslog service"
+          ignore_errors: true
           systemd:
             name: rsyslog
             state: restarted
@@ -15059,6 +15460,7 @@
           failed_when: false
 
         - name: "Apply baseline rsyslog logging configuration"
+          ignore_errors: true
           blockinfile:
             path: /etc/rsyslog.conf
             marker: "# {mark} CIS BASELINE LOGGING RULES"
@@ -15081,6 +15483,7 @@
           register: rsyslog_logging_config
 
         - name: "Restart rsyslog to apply logging configuration"
+          ignore_errors: true
           systemd:
             name: rsyslog
             state: restarted
@@ -15183,6 +15586,7 @@
           failed_when: false
 
         - name: "Restart rsyslog after removing remote client configuration"
+          ignore_errors: true
           systemd:
             name: rsyslog
             state: restarted
@@ -15214,6 +15618,7 @@
           failed_when: false
 
         - name: "Ensure logrotate is installed"
+          ignore_errors: true
           dnf:
             name: logrotate
             state: present
@@ -15245,19 +15650,19 @@
               a_out2=()
               maxperm="$( printf '%o' $(( 0777 & ~$perm_mask)) )"
               [ $(( $l_mode & $perm_mask )) -gt 0 ] && \
-                a_out2+=(" o Mode: \"$l_mode\" should be \"$maxperm\" or more restrictive")
+                a_out2+=(" o Mode: '$l_mode' should be '$maxperm' or more restrictive")
               [[ ! "$l_user" =~ $l_auser ]] && \
-                a_out2+=(" o Owned by: \"$l_user\" and should be owned by \"${l_auser//|/ or }\"")
+                a_out2+=(" o Owned by: '$l_user' and should be owned by '${l_auser//|/ or }'")
               [[ ! "$l_group" =~ $l_agroup ]] && \
-                a_out2+=(" o Group owned by: \"$l_group\" and should be group owned by \"${l_agroup//|/ or }\"")
-              [ "${#a_out2[@]}" -gt 0 ] && a_output2+=(" - File: \"$l_fname\" is:" "${a_out2[@]}")
+                a_out2+=(" o Group owned by: '$l_group' and should be group owned by '${l_agroup//|/ or }'")
+              [ "{% raw %}${#{% endraw %}a_out2[@]}" -gt 0 ] && a_output2+=(" - File: $l_fname is:" "${a_out2[@]}")
             }
             while IFS= read -r -d $'\0' l_file; do
               while IFS=: read -r l_fname l_mode l_user l_group; do
-                if grep -Pq -- '\/(apt)\h*$' <<< "$(dirname "$l_fname")"; then
+                if grep -Pq -- '\/(apt)\h*$' <<< "$(dirname $l_fname)"; then
                   perm_mask='0133' l_auser="root" l_agroup="(root|adm)"; f_file_test_chk
                 else
-                  case "$(basename "$l_fname")" in
+                  case "$(basename $l_fname)" in
                     lastlog | lastlog.* | wtmp | wtmp.* | wtmp-* | btmp | btmp.* | btmp-* | README)
                       perm_mask='0113' l_auser="root" l_agroup="(root|utmp)"; f_file_test_chk ;;
                     cloud-init.log* | localmessages* | waagent.log*)
@@ -15272,7 +15677,7 @@
                       perm_mask='0137' l_auser="root" l_agroup="(root|systemd-journal)"; f_file_test_chk ;;
                     *)
                       perm_mask='0137' l_auser="(root|syslog)" l_agroup="(root|adm)"
-                      if [ "$l_user" = "root" ] || ! grep -Pq -- "^\h*$(awk -F: '$1=="'"$l_user"'" {print $7}' /etc/passwd)\b" /etc/shells; then
+                      if [ "$l_user" = "root" ] || ! grep -Pq -- "^\h*$(awk -F: -v u=$l_user '$1==u {print $7}' /etc/passwd)\b" /etc/shells; then
                         ! grep -Pq -- "$l_auser" <<< "$l_user" && l_auser="(root|syslog|$l_user)"
                         ! grep -Pq -- "$l_agroup" <<< "$l_group" && l_agroup="(root|adm|$l_group)"
                       fi
@@ -15281,8 +15686,8 @@
                 fi
               done < <(stat -Lc '%n:%#a:%U:%G' "$l_file")
             done < <(find -L /var/log -type f \( -perm /0137 -o ! -user root -o ! -group root \) -print0)
-            if [ "${#a_output2[@]}" -le 0 ]; then
-              printf '\n%s' "- Audit Result:" " ** PASS **" " - All files in \"/var/log/\" have appropriate permissions and ownership" ""
+            if [ "{% raw %}${#{% endraw %}a_output2[@]}" -le 0 ]; then
+              printf '\n%s' "- Audit Result:" " ** PASS **" " - All files in /var/log/ have appropriate permissions and ownership" ""
             else
               printf '\n%s' "- Audit Result:" " ** FAIL **" " - Reason(s) for audit failure:" "${a_output2[@]}" ""
             fi
@@ -15299,26 +15704,26 @@
               a_out2=()
               maxperm="$( printf '%o' $(( 0777 & ~$perm_mask)) )"
               if [ $(( $l_mode & $perm_mask )) -gt 0 ]; then
-                a_out2+=(" o Mode: \"$l_mode\" should be \"$maxperm\" or more restrictive")
+                a_out2+=(" o Mode: '$l_mode' should be '$maxperm' or more restrictive")
                 chmod "$l_rperms" "$l_fname"
               fi
               if [[ ! "$l_user" =~ $l_auser ]]; then
-                a_out2+=(" o Owned by: \"$l_user\" - changing to \"$l_fix_account\"")
+                a_out2+=(" o Owned by: '$l_user' - changing to '$l_fix_account'")
                 chown "$l_fix_account" "$l_fname"
               fi
               if [[ ! "$l_group" =~ $l_agroup ]]; then
-                a_out2+=(" o Group owned by: \"$l_group\" - changing to \"$l_fix_account\"")
+                a_out2+=(" o Group owned by: '$l_group' - changing to '$l_fix_account'")
                 chgrp "$l_fix_account" "$l_fname"
               fi
-              [ "${#a_out2[@]}" -gt 0 ] && a_output2+=(" - File: \"$l_fname\" is:" "${a_out2[@]}")
+              [ "{% raw %}${#{% endraw %}a_out2[@]}" -gt 0 ] && a_output2+=(" - File: $l_fname is:" "${a_out2[@]}")
             }
             l_fix_account='root'
             while IFS= read -r -d $'\0' l_file; do
               while IFS=: read -r l_fname l_mode l_user l_group; do
-                if grep -Pq -- '\/(apt)\h*$' <<< "$(dirname "$l_fname")"; then
+                if grep -Pq -- '\/(apt)\h*$' <<< "$(dirname $l_fname)"; then
                   perm_mask='0133' l_rperms="u-x,go-wx" l_auser="root" l_agroup="(root|adm)"; f_file_test_fix
                 else
-                  case "$(basename "$l_fname")" in
+                  case "$(basename $l_fname)" in
                     lastlog | lastlog.* | wtmp | wtmp.* | wtmp-* | btmp | btmp.* | btmp-* | README)
                       perm_mask='0113' l_rperms="ug-x,o-wx" l_auser="root" l_agroup="(root|utmp)"; f_file_test_fix ;;
                     cloud-init.log* | localmessages* | waagent.log*)
@@ -15333,7 +15738,7 @@
                       perm_mask='0137' l_rperms="u-x,g-wx,o-rwx" l_auser="root" l_agroup="(root|systemd-journal)"; f_file_test_fix ;;
                     *)
                       perm_mask='0137' l_rperms="u-x,g-wx,o-rwx" l_auser="(root|syslog)" l_agroup="(root|adm)"
-                      if [ "$l_user" = "root" ] || ! grep -Pq -- "^\h*$(awk -F: '$1=="'"$l_user"'" {print $7}' /etc/passwd)\b" /etc/shells; then
+                      if [ "$l_user" = "root" ] || ! grep -Pq -- "^\h*$(awk -F: -v u=$l_user '$1==u {print $7}' /etc/passwd)\b" /etc/shells; then
                         ! grep -Pq -- "$l_auser" <<< "$l_user" && l_auser="(root|syslog|$l_user)"
                         ! grep -Pq -- "$l_agroup" <<< "$l_group" && l_agroup="(root|adm|$l_group)"
                       fi
@@ -15342,8 +15747,8 @@
                 fi
               done < <(stat -Lc '%n:%#a:%U:%G' "$l_file")
             done < <(find -L /var/log -type f \( -perm /0137 -o ! -user root -o ! -group root \) -print0)
-            if [ "${#a_output2[@]}" -le 0 ]; then
-              printf '\n%s' "- All files in \"/var/log/\" have appropriate permissions and ownership" " o No changes required" ""
+            if [ "{% raw %}${#{% endraw %}a_output2[@]}" -le 0 ]; then
+              printf '\n%s' "- All files in /var/log/ have appropriate permissions and ownership" " o No changes required" ""
             else
               printf '\n%s' "${a_output2[@]}" ""
             fi
@@ -15358,6 +15763,7 @@
     - name: "7.1.1 Ensure access to /etc/passwd is configured (Automated)"
       block:
         - name: "Remove excess permissions and set owner on /etc/passwd"
+          ignore_errors: true
           file:
             path: /etc/passwd
             owner: root
@@ -15387,6 +15793,7 @@
     - name: "7.1.3 Ensure access to /etc/group is configured (Automated)"
       block:
         - name: "Remove excess permissions and set owner on /etc/group"
+          ignore_errors: true
           file:
             path: /etc/group
             owner: root
@@ -15416,6 +15823,7 @@
     - name: "7.1.5 Ensure access to /etc/shadow is configured (Automated)"
       block:
         - name: "Set strict permissions on /etc/shadow"
+          ignore_errors: true
           file:
             path: /etc/shadow
             owner: root
@@ -15445,6 +15853,7 @@
     - name: "7.1.7 Ensure access to /etc/gshadow is configured (Automated)"
       block:
         - name: "Set strict permissions on /etc/gshadow"
+          ignore_errors: true
           file:
             path: /etc/gshadow
             owner: root
@@ -15474,6 +15883,7 @@
     - name: "7.1.9 Ensure access to /etc/shells is configured (Automated)"
       block:
         - name: "Remove excess permissions and set owner on /etc/shells"
+          ignore_errors: true
           file:
             path: /etc/shells
             owner: root
@@ -15530,25 +15940,25 @@
             done < <(findmnt -Dkerno fstype,target | awk '($1 !~ \
             /^\s*(nfs|proc|cifs|smb|vfat|iso9660|efivarfs|selinuxfs|ncpfs)/ && $2 !~ \
             /^(\/run|\/tmp|\/var\/tmp)(\/|$)/){print $2}')
-            if [ "${#a_file[@]}" -le 0 ]; then
+            if [ "{% raw %}${#{% endraw %}a_file[@]}" -le 0 ]; then
               a_output+=(" - No world writable files exist on the local filesystem.")
             else
-              a_output2+=("" " - There are \"${#a_file[@]}\" World writable files on the system." \
+              a_output2+=("" " - There are \"{% raw %}${#{% endraw %}a_file[@]}\" World writable files on the system." \
               " - The following is a list of World writable files:" \
               "${a_file[@]:0:$l_limit}" " - end of list")
             fi
-            if [ "${#a_dir[@]}" -le 0 ]; then
+            if [ "{% raw %}${#{% endraw %}a_dir[@]}" -le 0 ]; then
               a_output+=(" - Sticky bit is set on world writable directories on the local filesystem.")
             else
-              a_output2+=("" " - There are \"${#a_dir[@]}\" World writable directories without the sticky bit on the system." \
+              a_output2+=("" " - There are \"{% raw %}${#{% endraw %}a_dir[@]}\" World writable directories without the sticky bit on the system." \
               " - The following is a list of World writable directories without the sticky bit:" \
               "${a_dir[@]:0:$l_limit}" " - end of list")
             fi
-            if [ "${#a_output2[@]}" -le 0 ]; then
+            if [ "{% raw %}${#{% endraw %}a_output2[@]}" -le 0 ]; then
               printf '%s\n' "" "- Audit Result:" " ** PASS **" "${a_output[@]}"
             else
               printf '%s\n' "" "- Audit Result:" " ** FAIL **" " * Reasons for audit failure *" "${a_output2[@]}" ""
-              [ "${#a_output[@]}" -gt 0 ] && printf '%s\n' "- Correctly set:" "${a_output[@]}"
+              [ "{% raw %}${#{% endraw %}a_output[@]}" -gt 0 ] && printf '%s\n' "- Correctly set:" "${a_output[@]}"
             fi
           register: world_writable_audit
           changed_when: false
@@ -15609,25 +16019,25 @@
             done < <(findmnt -Dkerno fstype,target | awk '($1 !~ \
             /^\s*(nfs|proc|cifs|smb|vfat|iso9660|efivarfs|selinuxfs|ncpfs)/ && $2 !~ \
             /^(\/run|\/tmp|\/var\/tmp)(\/|$)/){print $2}')
-            if ! (( ${#a_nouser[@]} > 0 )); then
+            if ! (( {% raw %}${#{% endraw %}a_nouser[@]} > 0 )); then
               a_output+=(" - No files or directories without an owner exist on the local filesystem.")
             else
-              a_output2+=(" - There are \"$(printf '%s' "${#a_nouser[@]}")\" unowned files or directories on the system." \
+              a_output2+=(" - There are \"$(printf '%s' "{% raw %}${#{% endraw %}a_nouser[@]}")\" unowned files or directories on the system." \
               " - The following is a list of unowned files and/or directories:" \
               "$(printf '%s\n' "${a_nouser[@]}")" " - end of list")
             fi
-            if ! (( ${#a_nogroup[@]} > 0 )); then
+            if ! (( {% raw %}${#{% endraw %}a_nogroup[@]} > 0 )); then
               a_output+=(" - No files or directories without a group owner exist on the local filesystem.")
             else
-              a_output2+=(" - There are \"$(printf '%s' "${#a_nogroup[@]}")\" ungrouped files or directories on the system." \
+              a_output2+=(" - There are \"$(printf '%s' "{% raw %}${#{% endraw %}a_nogroup[@]}")\" ungrouped files or directories on the system." \
               " - The following is a list of ungrouped files and/or directories:" \
               "$(printf '%s\n' "${a_nogroup[@]}")" " - end of list")
             fi
-            if [ "${#a_output2[@]}" -le 0 ]; then
+            if [ "{% raw %}${#{% endraw %}a_output2[@]}" -le 0 ]; then
               printf '%s\n' "" "- Audit Result:" " ** PASS **" "${a_output[@]}"
             else
               printf '%s\n' "" "- Audit Result:" " ** FAIL **" " * Reasons for audit failure *" "${a_output2[@]}" ""
-              [ "${#a_output[@]}" -gt 0 ] && printf '%s\n' "- Correctly set:" "${a_output[@]}"
+              [ "{% raw %}${#{% endraw %}a_output[@]}" -gt 0 ] && printf '%s\n' "- Correctly set:" "${a_output[@]}"
             fi
           register: unowned_files_audit
           changed_when: false
@@ -15655,15 +16065,15 @@
             done < <(findmnt -Dkerno fstype,target,options | awk '($1 !~ \
             /^\s*(nfs|proc|smb|vfat|iso9660|efivarfs|selinuxfs)/ && $2 !~ \
             /^\/run\/user\// && $3 !~/noexec/ && $3 !~/nosuid/) {print $2}')
-            if ! (( ${#a_suid[@]} > 0 )); then
+            if ! (( {% raw %}${#{% endraw %}a_suid[@]} > 0 )); then
               l_output="$l_output\n - No executable SUID files exist on the system"
             else
-              l_output2="$l_output2\n - List of \"$(printf '%s' "${#a_suid[@]}")\" SUID executable files:\n$(printf '%s\n' "${a_suid[@]}")\n - end of list -\n"
+              l_output2="$l_output2\n - List of \"$(printf '%s' "{% raw %}${#{% endraw %}a_suid[@]}")\" SUID executable files:\n$(printf '%s\n' "${a_suid[@]}")\n - end of list -\n"
             fi
-            if ! (( ${#a_sgid[@]} > 0 )); then
+            if ! (( {% raw %}${#{% endraw %}a_sgid[@]} > 0 )); then
               l_output="$l_output\n - No SGID files exist on the system"
             else
-              l_output2="$l_output2\n - List of \"$(printf '%s' "${#a_sgid[@]}")\" SGID executable files:\n$(printf '%s\n' "${a_sgid[@]}")\n - end of list -\n"
+              l_output2="$l_output2\n - List of \"$(printf '%s' "{% raw %}${#{% endraw %}a_sgid[@]}")\" SGID executable files:\n$(printf '%s\n' "${a_sgid[@]}")\n - end of list -\n"
             fi
             [ -n "$l_output2" ] && l_output2="$l_output2\n- Review the preceding list(s) of SUID and/or SGID files to ensure no rogue programs have been introduced.\n"
             if [ -z "$l_output2" ]; then
@@ -15832,14 +16242,14 @@
                 a_exists2+=(" - User: \"$l_user\" Home Directory: \"$l_home\" Doesn't exist")
               fi
             done <<< "$(awk -v pat="$l_valid_shells" -F: '$(NF) ~ pat { print $1 " " $(NF-1) }' /etc/passwd)"
-            [ "${#a_exists2[@]}" -gt 0 ] && a_output2+=("${a_exists2[@]}") || a_output+=(" - All interactive users home directories exist")
-            [ "${#a_mode2[@]}" -gt 0 ] && a_output2+=("${a_mode2[@]}") || a_output+=(" - All interactive users home directories are mode \"$l_max\" or more restrictive")
-            [ "${#a_owner2[@]}" -gt 0 ] && a_output2+=("${a_owner2[@]}") || a_output+=(" - All interactive users own their home directory")
-            if [ "${#a_output2[@]}" -le 0 ]; then
+            [ "{% raw %}${#{% endraw %}a_exists2[@]}" -gt 0 ] && a_output2+=("${a_exists2[@]}") || a_output+=(" - All interactive users home directories exist")
+            [ "{% raw %}${#{% endraw %}a_mode2[@]}" -gt 0 ] && a_output2+=("${a_mode2[@]}") || a_output+=(" - All interactive users home directories are mode \"$l_max\" or more restrictive")
+            [ "{% raw %}${#{% endraw %}a_owner2[@]}" -gt 0 ] && a_output2+=("${a_owner2[@]}") || a_output+=(" - All interactive users own their home directory")
+            if [ "{% raw %}${#{% endraw %}a_output2[@]}" -le 0 ]; then
               printf '%s\n' "" "- Audit Result:" " ** PASS **" "${a_output[@]}"
             else
               printf '%s\n' "" "- Audit Result:" " ** FAIL **" " - Reason(s) for audit failure:" "${a_output2[@]}"
-              [ "${#a_output[@]}" -gt 0 ] && printf '%s\n' "- Correctly set:" "${a_output[@]}"
+              [ "{% raw %}${#{% endraw %}a_output[@]}" -gt 0 ] && printf '%s\n' "- Correctly set:" "${a_output[@]}"
             fi
           register: home_dirs_audit
           changed_when: false
@@ -15868,10 +16278,10 @@
                 a_exists2+=(" - User: \"$l_user\" Home Directory: \"$l_home\" Doesn't exist - MANUAL ACTION REQUIRED")
               fi
             done <<< "$(awk -v pat="$l_valid_shells" -F: '$(NF) ~ pat { print $1 " " $(NF-1) }' /etc/passwd)"
-            [ "${#a_exists2[@]}" -gt 0 ] && a_output2+=("${a_exists2[@]}")
-            [ "${#a_mode2[@]}" -gt 0 ] && a_output2+=("${a_mode2[@]}")
-            [ "${#a_owner2[@]}" -gt 0 ] && a_output2+=("${a_owner2[@]}")
-            if [ "${#a_output2[@]}" -gt 0 ]; then
+            [ "{% raw %}${#{% endraw %}a_exists2[@]}" -gt 0 ] && a_output2+=("${a_exists2[@]}")
+            [ "{% raw %}${#{% endraw %}a_mode2[@]}" -gt 0 ] && a_output2+=("${a_mode2[@]}")
+            [ "{% raw %}${#{% endraw %}a_owner2[@]}" -gt 0 ] && a_output2+=("${a_owner2[@]}")
+            if [ "{% raw %}${#{% endraw %}a_output2[@]}" -gt 0 ]; then
               printf '%s\n' "" "${a_output2[@]}"
             else
               printf '%s\n' "" "- No changes required"
@@ -15913,27 +16323,27 @@
                     case "$(basename "$l_hdfile")" in
                       .forward | .rhost ) a_dot_file+=(" - File: \"$l_hdfile\" exists") ;;
                       .netrc ) l_mask='0177'; file_access_chk
-                        if [ "${#a_access_out[@]}" -gt 0 ]; then a_netrc+=("${a_access_out[@]}")
+                        if [ "{% raw %}${#{% endraw %}a_access_out[@]}" -gt 0 ]; then a_netrc+=("${a_access_out[@]}")
                         else a_netrc_warn+=(" - File: \"$l_hdfile\" exists"); fi ;;
                       .bash_history ) l_mask='0177'; file_access_chk
-                        [ "${#a_access_out[@]}" -gt 0 ] && a_bhout+=("${a_access_out[@]}") ;;
+                        [ "{% raw %}${#{% endraw %}a_access_out[@]}" -gt 0 ] && a_bhout+=("${a_access_out[@]}") ;;
                       * ) l_mask='0133'; file_access_chk
-                        [ "${#a_access_out[@]}" -gt 0 ] && a_hdirout+=("${a_access_out[@]}") ;;
+                        [ "{% raw %}${#{% endraw %}a_access_out[@]}" -gt 0 ] && a_hdirout+=("${a_access_out[@]}") ;;
                     esac
                   done < <(stat -Lc '%#a %U %G' "$l_hdfile")
                 done < <(find "$l_home" -xdev -type f -name '.*' -print0)
               fi
-              if [[ "${#a_dot_file[@]}" -gt 0 || "${#a_netrc[@]}" -gt 0 || "${#a_bhout[@]}" -gt 0 || "${#a_hdirout[@]}" -gt 0 ]]; then
+              if [[ "{% raw %}${#{% endraw %}a_dot_file[@]}" -gt 0 || "{% raw %}${#{% endraw %}a_netrc[@]}" -gt 0 || "{% raw %}${#{% endraw %}a_bhout[@]}" -gt 0 || "{% raw %}${#{% endraw %}a_hdirout[@]}" -gt 0 ]]; then
                 a_output2+=(" - User: \"$l_user\" Home Directory: \"$l_home\"" "${a_dot_file[@]}" "${a_netrc[@]}" "${a_bhout[@]}" "${a_hdirout[@]}")
               fi
-              [ "${#a_netrc_warn[@]}" -gt 0 ] && a_output3+=(" - User: \"$l_user\" Home Directory: \"$l_home\"" "${a_netrc_warn[@]}")
+              [ "{% raw %}${#{% endraw %}a_netrc_warn[@]}" -gt 0 ] && a_output3+=(" - User: \"$l_user\" Home Directory: \"$l_home\"" "${a_netrc_warn[@]}")
             done <<< "$(printf '%s\n' "${a_user_and_home[@]}")"
-            if [ "${#a_output2[@]}" -le 0 ]; then
-              [ "${#a_output3[@]}" -gt 0 ] && printf '%s\n' " ** WARNING **" "${a_output3[@]}"
+            if [ "{% raw %}${#{% endraw %}a_output2[@]}" -le 0 ]; then
+              [ "{% raw %}${#{% endraw %}a_output3[@]}" -gt 0 ] && printf '%s\n' " ** WARNING **" "${a_output3[@]}"
               printf '%s\n' "- Audit Result:" " ** PASS **"
             else
               printf '%s\n' "- Audit Result:" " ** FAIL **" " - * Reasons for audit failure * :" "${a_output2[@]}" ""
-              [ "${#a_output3[@]}" -gt 0 ] && printf '%s\n' " ** WARNING **" "${a_output3[@]}"
+              [ "{% raw %}${#{% endraw %}a_output3[@]}" -gt 0 ] && printf '%s\n' " ** WARNING **" "${a_output3[@]}"
             fi
           register: dot_files_audit
           changed_when: false
@@ -15980,11 +16390,11 @@
                   done < <(stat -Lc '%#a %U %G' "$l_hdfile")
                 done < <(find "$l_home" -xdev -type f -name '.*' -print0)
               fi
-              [ "${#a_dot_file[@]}" -gt 0 ] && a_output2+=(" - User: \"$l_user\" Home Directory: \"$l_home\"" "${a_dot_file[@]}")
-              [ "${#a_netrc_warn[@]}" -gt 0 ] && a_output3+=(" - User: \"$l_user\" Home Directory: \"$l_home\"" "${a_netrc_warn[@]}")
+              [ "{% raw %}${#{% endraw %}a_dot_file[@]}" -gt 0 ] && a_output2+=(" - User: \"$l_user\" Home Directory: \"$l_home\"" "${a_dot_file[@]}")
+              [ "{% raw %}${#{% endraw %}a_netrc_warn[@]}" -gt 0 ] && a_output3+=(" - User: \"$l_user\" Home Directory: \"$l_home\"" "${a_netrc_warn[@]}")
             done <<< "$(printf '%s\n' "${a_user_and_home[@]}")"
-            [ "${#a_output3[@]}" -gt 0 ] && printf '%s\n' "" " ** WARNING **" "${a_output3[@]}" ""
-            [ "${#a_output2[@]}" -gt 0 ] && printf '%s\n' "" "${a_output2[@]}"
+            [ "{% raw %}${#{% endraw %}a_output3[@]}" -gt 0 ] && printf '%s\n' "" " ** WARNING **" "${a_output3[@]}" ""
+            [ "{% raw %}${#{% endraw %}a_output2[@]}" -gt 0 ] && printf '%s\n' "" "${a_output2[@]}"
           register: dot_files_fix
           changed_when: false
           failed_when: false

@@ -235,6 +235,134 @@ Para adaptar a requisitos organizacionales:
 3. Personalizar banners con mensajes corporativos
 4. Configurar servidores de logging centralizados
 
+## Gestión de Código en GitHub
+
+Esta sección documenta las prácticas de gestión del código fuente adoptadas en el repositorio, abarcando los puntos de auditoría requeridos para garantizar trazabilidad, integridad y control sobre los playbooks de remediación.
+
+---
+
+### Centralización del Repositorio
+
+Todo el código fuente de los playbooks de remediación CIS Benchmark se almacena en un único repositorio centralizado en GitHub:
+
+| Atributo | Valor |
+|----------|-------|
+| **Plataforma** | GitHub |
+| **Repositorio** | `JulianRodriguezCamelo/Playbooks` |
+| **URL** | `https://github.com/JulianRodriguezCamelo/Playbooks` |
+| **Visibilidad** | Privado |
+| **Rama principal** | `master` |
+
+La centralización garantiza que todos los miembros del equipo trabajen sobre la misma fuente de verdad, eliminando versiones dispersas en equipos locales o unidades compartidas. Cualquier cambio a un playbook pasa obligatoriamente por el repositorio antes de ser considerado oficial.
+
+---
+
+### Control de Versiones
+
+El repositorio utiliza **Git** como sistema de control de versiones, lo que permite:
+
+- Registrar cada modificación con autor, fecha y descripción.
+- Revertir cambios a cualquier estado previo ante errores o incidentes.
+- Comparar diferencias entre versiones (`git diff`) antes de aplicar cambios en producción.
+- Etiquetar releases (`git tag`) para asociar versiones de playbooks a versiones específicas de CIS Benchmark.
+
+Cada playbook está versionado según el benchmark CIS que implementa (ej. `v2.0.0`, `v4.0.0`), manteniendo coherencia entre el nombre del archivo y el estándar auditado.
+
+---
+
+### Historial de Cambios (Commits)
+
+Todos los cambios al repositorio quedan registrados de forma permanente en el historial de commits. A continuación, los commits más recientes:
+
+| Hash | Descripción | Autor |
+|------|-------------|-------|
+| `dc2c2dc` | Cambios en nuevo playbook | JulianRodriguezCamelo |
+| `fa66878` | Cambios en nuevos playbooks | JulianRodriguezCamelo |
+| `2e53c65` | Nuevas remediaciones | JulianRodriguezCamelo |
+| `5c31c4a` | Nuevo playbook | JulianRodriguezCamelo |
+| `3f0498d` | Nuevos playbooks | JulianRodriguezCamelo |
+
+Para consultar el historial completo:
+
+```bash
+# Ver todos los commits con autor y fecha
+git log --oneline --decorate
+
+# Ver cambios introducidos en un commit específico
+git show <hash>
+
+# Comparar diferencias entre dos commits
+git diff <hash-anterior> <hash-nuevo>
+```
+
+El historial completo es inmutable y auditable en cualquier momento desde la interfaz de GitHub o mediante comandos locales de Git.
+
+---
+
+### Uso de Ramas (dev / prod)
+
+El repositorio implementa un modelo de ramas para separar el trabajo en desarrollo del código listo para producción:
+
+```
+master (producción)
+│
+└── dev (desarrollo / integración)
+    │
+    ├── feature/nueva-remediacion
+    └── fix/ajuste-rhel8
+```
+
+| Rama | Propósito | Política |
+|------|-----------|----------|
+| `master` | Código validado y listo para ejecutarse en producción | Solo se actualiza mediante merge desde `dev` una vez probado |
+| `dev` | Integración de nuevas remediaciones y correcciones | Rama activa de trabajo; requiere prueba antes de promover |
+| `feature/*` | Desarrollo de controles nuevos | Corta desde `dev`, se integra de vuelta a `dev` |
+| `fix/*` | Corrección de controles existentes | Corta desde `dev`, se integra de vuelta a `dev` |
+
+**Flujo de trabajo estándar:**
+
+```bash
+# 1. Crear rama de desarrollo para un nuevo control
+git checkout dev
+git checkout -b feature/cis-nuevo-control
+
+# 2. Desarrollar y confirmar cambios
+git add playbook.yml
+git commit -m "Agrega control CIS X.X - descripción"
+
+# 3. Integrar a dev tras prueba en entorno no productivo
+git checkout dev
+git merge feature/cis-nuevo-control
+
+# 4. Promover a master tras validación completa
+git checkout master
+git merge dev
+git push origin master
+```
+
+---
+
+### Control de Acceso
+
+El acceso al repositorio está restringido y gestionado a través de los mecanismos de seguridad de GitHub:
+
+| Nivel | Descripción |
+|-------|-------------|
+| **Propietario** | Control total: administración del repositorio, permisos, configuración de ramas protegidas |
+| **Colaborador** | Escritura en ramas de desarrollo; sin acceso directo a `master` |
+| **Solo lectura** | Acceso de revisión sin capacidad de modificar código |
+
+**Medidas de control implementadas:**
+
+- **Rama `master` protegida**: Los cambios a la rama de producción requieren revisión y aprobación explícita antes de ser aceptados (Pull Request).
+- **Autenticación**: El acceso al repositorio requiere credenciales GitHub válidas; se recomienda el uso de tokens de acceso personal (PAT) o claves SSH en lugar de contraseñas.
+- **Auditoría de acceso**: GitHub registra cada acción realizada sobre el repositorio (push, merge, eliminación de ramas) en el log de actividad de la organización.
+- **Sin acceso anónimo**: El repositorio es privado; no es visible ni accesible sin invitación explícita del propietario.
+
+Para solicitar acceso al repositorio, contactar al administrador responsable con la justificación de negocio correspondiente.
+
+---
+
 ## Soporte y Contacto
 
 Para consultas sobre implementación o personalización de playbooks:
