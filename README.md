@@ -10,9 +10,14 @@ El repositorio incluye playbooks para las siguientes plataformas:
 
 | Sistema Operativo | Versión Benchmark | Nivel | Controles |
 |-------------------|-------------------|-------|-----------|
+| **Red Hat Enterprise Linux 9** | Latest | Level 1 - Server | 2,484 líneas de configuración |
 | **Red Hat Enterprise Linux 8** | v3.1.1 | Level 1 - Server | Configuración completa |
 | **Red Hat Enterprise Linux 7** | v3.1.1 | Level 1 - Server | 12,712 líneas de configuración |
 | **Red Hat Enterprise Linux 6** | Latest | Level 1 - Server | Configuración completa |
+| **CentOS Linux 8** | v2.0.0 | Level 1 - Server | 2,466 líneas de configuración |
+| **CentOS Linux 7** | v4.0.0 | Level 1 - Server | 1,305 líneas de configuración |
+| **CentOS Linux 6** | v3.0.0 | Level 1 - Server | 1,450 líneas de configuración |
+| **Ubuntu Linux 22.04 LTS** | v3.0.0 | Level 1 | 3,091 líneas de configuración |
 | **Ubuntu Linux 20.04 LTS** | Latest | Level 1 | Hardening Base |
 | **Oracle Solaris 11** | v1.1.4 | Level 1 | 5,264 líneas de configuración |
 
@@ -276,11 +281,11 @@ Todos los cambios al repositorio quedan registrados de forma permanente en el hi
 
 | Hash | Descripción | Autor |
 |------|-------------|-------|
+| `6d8e658` | Cambios | JulianRodriguezCamelo |
 | `dc2c2dc` | Cambios en nuevo playbook | JulianRodriguezCamelo |
 | `fa66878` | Cambios en nuevos playbooks | JulianRodriguezCamelo |
 | `2e53c65` | Nuevas remediaciones | JulianRodriguezCamelo |
 | `5c31c4a` | Nuevo playbook | JulianRodriguezCamelo |
-| `3f0498d` | Nuevos playbooks | JulianRodriguezCamelo |
 
 Para consultar el historial completo:
 
@@ -382,5 +387,5 @@ Estos playbooks implementan controles basados en CIS Benchmarks. Se recomienda:
 - Mantener backups de configuraciones antes de remediación
 - Validar compatibilidad con aplicaciones empresariales
 
-**Última actualización**: Febrero 2026  
-**Versión del repositorio**: 1.0
+**Última actualización**: Abril 2026  
+**Versión del repositorio**: 1.1
